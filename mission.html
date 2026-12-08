@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mission &amp; Values · Ignite Education Innovation</title>
+  <meta name="description" content="Read Ignite Education Innovation's institutional mission statement, guiding values, and vision for equitable career and enterprise development in Northern Uganda." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .mission-statement-card {
+      position: relative;
+      border-radius: 36px;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      box-shadow: var(--shadow-heavy);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      text-align: center;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .mission-statement-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(11, 25, 36, 0.94) 0%, rgba(27, 59, 80, 0.88) 55%, rgba(232, 93, 26, 0.28) 100%);
+      z-index: 1;
+    }
+
+    .mission-statement-card-content {
+      position: relative;
+      z-index: 2;
+      padding: 72px 56px;
+    }
+
+    .mission-statement-card h2 {
+      color: var(--pure-white);
+      font-size: clamp(30px, 3.8vw, 46px);
+      margin-bottom: 20px;
+    }
+
+    .mission-statement-card p {
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 21px;
+      line-height: 1.7;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .value-card {
+      background: var(--pure-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 36px 30px;
+      box-shadow: var(--shadow-subtle);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .value-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-medium);
+      border-color: rgba(232, 93, 26, 0.25);
+    }
+
+    .value-icon {
+      font-size: 28px;
+      color: var(--brand-orange);
+      margin-bottom: 14px;
+    }
+
+    .value-card h3 {
+      font-size: 21px;
+      margin-bottom: 10px;
+      color: var(--deep-navy);
+    }
+
+    .value-card p {
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    .vision-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .vision-card {
+      background: var(--pure-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 44px 36px;
+      box-shadow: var(--shadow-subtle);
+      transition: var(--transition);
+    }
+
+    .vision-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-medium);
+      border-color: rgba(232, 93, 26, 0.25);
+    }
+
+    .vision-card h3 {
+      font-size: 24px;
+      margin-bottom: 14px;
+      color: var(--deep-navy);
+    }
+
+    .vision-card p, .vision-card ul {
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .vision-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .vision-card li {
+      position: relative;
+      padding-left: 24px;
+      color: var(--text-secondary);
+    }
+
+    .vision-card li::before {
+      content: '✔';
+      position: absolute;
+      left: 0;
+      color: var(--brand-orange);
+      font-weight: bold;
+    }
+
+    @media (max-width: 860px) {
+      .values-grid, .vision-grid {
+        grid-template-columns: 1fr;
+      }
+      .mission-statement-card {
+        padding: 44px 24px;
+      }
+      .mission-statement-card p {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body class="dark-hero">
+  </div>
+
+  <!-- ===== GLOBAL HEADER ===== -->
+  <header class="global-header" id="mainHeader">
+    <div class="header-inner">
+      <a href="index.html" class="logo-container">
+        <img src="Ignite-Main-Logo.png" alt="Ignite Education Innovation Logo" class="brand-logo-img" />
+      </a>
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About &amp; Map</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="divisions.html">Divisions</a></li>
+        <li><a href="impact.html">Impact</a></li>
+        <li><a href="stories.html">Stories</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="mandate.html">Mandate</a></li>
+        <li><a href="mission.html" class="active">Mission</a></li>
+        <li><a href="approach.html">Approach</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="header-right">
+        <a href="about.html#visit-us" class="header-cta">Find Our Office</a>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open mobile menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MOBILE NAV DRAWER ===== -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+  <div class="mobile-nav" id="mobileNav">
+    <div>
+      <div style="margin-bottom: 24px;">
+        <img src="Ignite-Main-Logo.png" alt="Ignite Logo" style="height: 38px;" />
+      </div>
+      <ul>
+        <li><a href="index.html" class="mobile-link">Home</a></li>
+        <li><a href="about.html" class="mobile-link">About &amp; Map</a></li>
+        <li><a href="services.html" class="mobile-link">Services</a></li>
+        <li><a href="divisions.html" class="mobile-link">Divisions</a></li>
+        <li><a href="impact.html" class="mobile-link">Impact</a></li>
+        <li><a href="stories.html" class="mobile-link">Stories</a></li>
+        <li><a href="gallery.html" class="mobile-link">Gallery</a></li>
+        <li><a href="mandate.html" class="mobile-link">Mandate</a></li>
+        <li><a href="mission.html" class="mobile-link active">Mission</a></li>
+        <li><a href="approach.html" class="mobile-link">Approach</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <a href="about.html#visit-us" class="btn btn-primary mobile-cta mobile-link" style="width: 100%;">Visit Our Office</a>
+    </div>
+  </div>
+
+  <!-- ===== HERO BANNER ===== -->
+  <section class="hero-inner-page" style="background-image: url('web_counselling_1.jpg');">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <span class="section-label scroll-reveal">Guiding Principles</span>
+      <h1 class="scroll-reveal delay-100">Mission &amp; <em>Core Values</em></h1>
+      <p class="scroll-reveal delay-200">Guided by clear ethical principles, we work to make career advancement and entrepreneurship accessible to all communities across Northern Uganda.</p>
+    </div>
+  </section>
+
+  <!-- ===== MISSION STATEMENT (WITH BACKGROUND IMAGE) ===== -->
+  <section class="section" id="mission">
+    <div class="container">
+      <div class="mission-statement-card scroll-reveal-scale" style="background-image: url('web_panel_1.jpg');">
+        <div class="mission-statement-card-overlay"></div>
+        <div class="mission-statement-card-content">
+          <span class="section-label" style="color: var(--brand-orange-light); justify-content: center;">Our Institutional Purpose</span>
+          <h2>Empower &amp; Connect</h2>
+          <p>“To empower and connect individuals for meaningful and sustainable employment and business opportunities by making career advancement accessible and equitable for all.”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CORE VALUES ===== -->
+  <section class="section section-alt" id="values">
+    <div class="container">
+      <div class="scroll-reveal" style="text-align: center; max-width: 720px; margin: 0 auto;">
+        <span class="section-label" style="justify-content: center;">What We Stand For</span>
+        <h2 class="section-title">Values That Define Our Work</h2>
+        <p>Our values guide how we mentor every student, support every small business, and engage every institutional partner.</p>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-card scroll-reveal">
+          <div style="font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--brand-orange); margin-bottom: 8px;">01</div>
+          <h3>Excellence</h3>
+          <p>We hold our training and advisory to the highest standard, ensuring our trainees bring immediate, verified value to employers.</p>
+        </div>
+
+        <div class="value-card scroll-reveal delay-100">
+          <div style="font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--brand-orange); margin-bottom: 8px;">02</div>
+          <h3>Equity &amp; Inclusion</h3>
+          <p>Opportunity must belong to everyone, regardless of socio-economic background, gender, or geographic location in Northern Uganda.</p>
+        </div>
+
+        <div class="value-card scroll-reveal delay-200">
+          <div style="font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--brand-orange); margin-bottom: 8px;">03</div>
+          <h3>Integrity &amp; Trust</h3>
+          <p>We operate with complete honesty, transparency, and accountability toward the youth, communities, and donors we serve.</p>
+        </div>
+
+        <div class="value-card scroll-reveal">
+          <div style="font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--brand-orange); margin-bottom: 8px;">04</div>
+          <h3>Practical Innovation</h3>
+          <p>We replace outdated methods with creative, hands-on teaching models and modern digital tools that reflect real workplace demands.</p>
+        </div>
+
+        <div class="value-card scroll-reveal delay-100">
+          <div style="font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--brand-orange); margin-bottom: 8px;">05</div>
+          <h3>Collaboration</h3>
+          <p>Sustainable development is a team effort. We work hand-in-hand with universities, local governments, and corporate employers.</p>
+        </div>
+
+        <div class="value-card scroll-reveal delay-200">
+          <div style="font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--brand-orange); margin-bottom: 8px;">06</div>
+          <h3>Measurable Impact</h3>
+          <p>We evaluate our work by real results: jobs secured, internships completed, and local businesses growing profitably.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VISION & PRIORITIES ===== -->
+  <section class="section" id="vision">
+    <div class="container">
+      <div class="vision-grid">
+        <div class="pictorial-card scroll-reveal-left">
+          <div class="pictorial-card-img">
+            <span class="pictorial-card-badge">Long-Term Vision</span>
+            <img src="web_hero_3.jpg" alt="Our Long-Term Vision" loading="lazy" />
+          </div>
+          <div class="pictorial-card-content">
+            <div>
+              <h3>Our Long-Term Vision</h3>
+              <p>A Northern Uganda where every motivated young person has access to high-quality career mentoring and every ambitious entrepreneur has the tools to build a thriving, job-creating business that elevates the entire community.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pictorial-card scroll-reveal-right">
+          <div class="pictorial-card-img">
+            <span class="pictorial-card-badge">Strategic Priorities</span>
+            <img src="1788840748119.jpg" alt="Our Strategic Priorities" loading="lazy" />
+          </div>
+          <div class="pictorial-card-content">
+            <div>
+              <h3>Our Strategic Priorities</h3>
+              <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
+                <li style="font-size: 14.5px; color: var(--text-secondary);">&bull; Expand direct employer placement pipelines across Northern Uganda</li>
+                <li style="font-size: 14.5px; color: var(--text-secondary);">&bull; Accelerate over 500 small and medium enterprises with growth blueprints</li>
+                <li style="font-size: 14.5px; color: var(--text-secondary);">&bull; Introduce modern digital tools and computational literacy in local hubs</li>
+                <li style="font-size: 14.5px; color: var(--text-secondary);">&bull; Strengthen institutional collaborations with regional universities and colleges</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html">
+            <img src="Ignite-Main-Logo.png" alt="Ignite Education Innovation Logo" class="brand-logo-img" />
+          </a>
+          <p>Connecting youth, job seekers, and small businesses in Northern Uganda to practical skills, mentorship, and sustainable employment opportunities.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About &amp; Map</a></li>
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="divisions.html">Key Divisions</a></li>
+            <li><a href="impact.html">Impact &amp; Numbers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Media &amp; Strategy</h4>
+          <ul>
+            <li><a href="gallery.html">Photo Gallery</a></li>
+            <li><a href="stories.html">Video Stories</a></li>
+            <li><a href="mandate.html">Our Mandate</a></li>
+            <li><a href="mission.html">Mission &amp; Values</a></li>
+            <li><a href="approach.html">Our Approach</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Headquarters</h4>
+          <div class="footer-contact-item">
+            <strong>Gulu Office</strong>
+            Plot 29, Gulu Avenue<br />
+            (Above Cynibel Supermarket)<br />
+            Gulu City, Northern Uganda
+          </div>
+          <div class="footer-contact-item">
+            <strong>Email Us</strong>
+            info@iei.co.ug
+          </div>
+        </div>
+      </div>
+      <div class="footer-base">
+        <p>&copy; 2026 Ignite Education Innovation. All rights reserved.</p>
+        <p><a href="about.html#visit-us" style="color: var(--brand-orange); font-weight: 600;">Visit our Gulu Headquarters &rarr;</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

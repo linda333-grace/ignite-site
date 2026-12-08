@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us · Ignite Education Innovation</title>
+    <meta name="description"
+        content="Get in touch with Ignite Education Innovation in Gulu, Northern Uganda. Reach out for career guidance, SME mentorship, partnerships, or general inquiries." />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        /* Contact page specific styles */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 48px;
+            margin-top: 48px;
+            align-items: start;
+        }
+
+        .contact-form-card {
+            background: var(--pure-white);
+            border: 1px solid var(--border-subtle);
+            border-radius: 28px;
+            padding: 44px 40px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .contact-form-card h3 {
+            font-size: 24px;
+            color: var(--deep-navy);
+            margin-bottom: 6px;
+        }
+
+        .contact-form-card .form-intro {
+            font-size: 14.5px;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--deep-navy);
+            margin-bottom: 8px;
+        }
+
+        .form-group label .req {
+            color: var(--brand-orange);
+            margin-left: 2px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            font-family: var(--font-body, inherit);
+            font-size: 15px;
+            color: var(--text-secondary);
+            background: #F8FAFC;
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--brand-orange);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(232, 93, 26, 0.12);
+        }
+
+        textarea.form-control {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        select.form-control {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b3b50' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 18px;
+            padding-right: 44px;
+            cursor: pointer;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-consent {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .form-consent input[type="checkbox"] {
+            margin-top: 3px;
+            width: 16px;
+            height: 16px;
+            accent-color: var(--brand-orange);
+            flex-shrink: 0;
+        }
+
+        .form-submit-btn {
+            width: 100%;
+            padding: 16px;
+            font-size: 16px;
+        }
+
+        .form-status {
+            display: none;
+            margin-top: 18px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.55;
+        }
+
+        .form-status.success {
+            display: block;
+            background: #ECFDF5;
+            border: 1px solid #A7F3D0;
+            color: #065F46;
+        }
+
+        .form-status.error {
+            display: block;
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            color: #991B1B;
+        }
+
+        /* Info side panel */
+        .contact-info-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .contact-info-card {
+            background: var(--pure-white);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            padding: 30px 28px;
+            box-shadow: var(--shadow-subtle);
+            transition: var(--transition);
+        }
+
+        .contact-info-card:hover {
+            box-shadow: var(--shadow-medium);
+            border-color: rgba(232, 93, 26, 0.2);
+        }
+
+        .contact-info-card h4 {
+            font-size: 18px;
+            color: var(--deep-navy);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-info-card h4 .info-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: var(--brand-orange-soft);
+            color: var(--brand-orange);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        .contact-info-card p,
+        .contact-info-card a {
+            font-size: 14.5px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .contact-info-card a {
+            color: var(--brand-orange);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .contact-info-card a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-hours {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .contact-hours li {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            border-bottom: 1px dashed var(--border-subtle);
+        }
+
+        .contact-hours li:last-child {
+            border-bottom: none;
+        }
+
+        .contact-hours li strong {
+            color: var(--deep-navy);
+            font-weight: 600;
+        }
+
+        .contact-map-mini {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .contact-map-mini iframe {
+            display: block;
+            width: 100%;
+            height: 240px;
+            border: 0;
+        }
+
+        .privacy-note {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .contact-form-card {
+                padding: 32px 24px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="dark-hero">
+
+    <!-- ===== GLOBAL HEADER ===== -->
+    <header class="global-header" id="mainHeader">
+        <div class="header-inner">
+            <a href="index.html" class="logo-container">
+                <img src="Ignite-Main-Logo.png" alt="Ignite Education Innovation Logo" class="brand-logo-img" />
+            </a>
+            <ul class="nav-list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About &amp; Map</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="divisions.html">Divisions</a></li>
+                <li><a href="impact.html">Impact</a></li>
+                <li><a href="stories.html">Stories</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="mandate.html">Mandate</a></li>
+                <li><a href="mission.html">Mission</a></li>
+                <li><a href="approach.html">Approach</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+            <div class="header-right">
+                <a href="contact.html" class="header-cta">Contact Us</a>
+                <button class="hamburger" id="hamburgerBtn" aria-label="Open mobile menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== MOBILE NAV DRAWER ===== -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <div>
+            <div style="margin-bottom: 24px;">
+                <img src="Ignite-Main-Logo.png" alt="Ignite Logo" style="height: 38px;" />
+            </div>
+            <ul>
+                <li><a href="index.html" class="mobile-link">Home</a></li>
+                <li><a href="about.html" class="mobile-link">About &amp; Map</a></li>
+                <li><a href="services.html" class="mobile-link">Services</a></li>
+                <li><a href="divisions.html" class="mobile-link">Divisions</a></li>
+                <li><a href="impact.html" class="mobile-link">Impact</a></li>
+                <li><a href="stories.html" class="mobile-link">Stories</a></li>
+                <li><a href="gallery.html" class="mobile-link">Gallery</a></li>
+                <li><a href="mandate.html" class="mobile-link">Mandate</a></li>
+                <li><a href="mission.html" class="mobile-link">Mission</a></li>
+                <li><a href="approach.html" class="mobile-link">Approach</a></li>
+                <li><a href="contact.html" class="mobile-link active">Contact</a></li>
+            </ul>
+        </div>
+        <div>
+            <a href="contact.html" class="btn btn-primary mobile-cta mobile-link" style="width: 100%;">Contact Us</a>
+        </div>
+    </div>
+
+    <!-- ===== HERO BANNER ===== -->
+    <section class="hero-inner-page" style="background-image: url('0S6A5170 copy.jpg.jpeg');">
+        <div class="hero-bg-pattern"></div>
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <span class="section-label scroll-reveal">We're Here to Help</span>
+            <h1 class="scroll-reveal delay-100">Get in <em>Touch</em></h1>
+            <p class="scroll-reveal delay-200">Whether you're a student, job seeker, small business owner, or potential
+                partner — our team in Gulu is ready to connect you with the right opportunities.</p>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section class="section" id="contact-main">
+        <div class="container">
+            <div class="scroll-reveal" style="text-align: center; max-width: 720px; margin: 0 auto 8px;">
+                <span class="section-label" style="justify-content: center;">Send Us a Message</span>
+                <h2 class="section-title">How Can We Assist You?</h2>
+                <p>Fill out the form below and select the reason for your inquiry. Your message will be sent directly to
+                    <strong>info@iei.co.ug</strong> and our team will respond within 1–2 business days.
+                </p>
+            </div>
+
+            <div class="contact-grid">
+
+                <!-- ===== CONTACT FORM ===== -->
+                <div class="contact-form-card scroll-reveal-left">
+                    <h3>Contact Form</h3>
+                    <p class="form-intro">All fields marked with <span style="color: var(--brand-orange);">*</span> are
+                        required.
+                    </p>
+
+                    <!--
+            The form uses FormSubmit (https://formsubmit.co) — a free, no-backend service
+            that forwards submissions straight to the Ignite email inbox.
+            Replace the email below if the official address changes.
+          -->
+                    <form id="igniteContactForm" action="https://formsubmit.co/info@iei.co.ug" method="POST">
+                        <!-- FormSubmit configuration -->
+                        <input type="hidden" name="_subject" value="New Contact Inquiry — Ignite Website" />
+                        <input type="hidden" name="_captcha" value="false" />
+                        <input type="hidden" name="_template" value="table" />
+                        <input type="hidden" name="_next" value="https://iei.co.ug/contact.html?sent=true" />
+                        <input type="text" name="_honey" style="display:none" />
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName">Full Name <span class="req">*</span></label>
+                                <input type="text" id="fullName" name="Full Name" class="form-control"
+                                    placeholder="e.g. Aciro Mary" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="emailAddress">Email Address <span class="req">*</span></label>
+                                <input type="email" id="emailAddress" name="Email Address" class="form-control"
+                                    placeholder="you@example.com" required />
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phoneNumber">Phone Number</label>
+                                <input type="tel" id="phoneNumber" name="Phone Number" class="form-control"
+                                    placeholder="+256 7XX XXX XXX" />
+                            </div>
+                            <div class="form-group">
+                                <label for="organization">Organization / Institution</label>
+                                <input type="text" id="organization" name="Organization" class="form-control"
+                                    placeholder="Optional" />
+                            </div>
+                        </div>
+
+                        <!-- REASON FOR CONTACT DROPDOWN -->
+                        <div class="form-group">
+                            <label for="contactReason">Reason for Contacting Ignite <span class="req">*</span></label>
+                            <select id="contactReason" name="Reason for Contact" class="form-control" required>
+                                <option value="" disabled selected>— Please select a reason —</option>
+                                <option value="Career Guidance &amp; Job Placement">Career Guidance &amp; Job Placement
+                                </option>
+                                <option value="CV / Resume &amp; Interview Coaching">CV / Resume &amp; Interview
+                                    Coaching</option>
+                                <option value="Small Business Mentorship &amp; SME Support">Small Business Mentorship
+                                    &amp; SME Support</option>
+                                <option value="Internship &amp; Industrial Training">Internship &amp; Industrial
+                                    Training</option>
+                                <option value="Partnership &amp; Institutional Collaboration">Partnership &amp;
+                                    Institutional Collaboration</option>
+                                <option value="Employer / Recruitment Inquiry">Employer / Recruitment Inquiry</option>
+                                <option value="Training Program Enrollment">Training Program Enrollment</option>
+                                <option value="Media &amp; Press Inquiry">Media &amp; Press Inquiry</option>
+                                <option value="Donation &amp; Sponsorship">Donation &amp; Sponsorship</option>
+                                <option value="General Inquiry">General Inquiry</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subjectLine">Subject <span class="req">*</span></label>
+                            <input type="text" id="subjectLine" name="Subject" class="form-control"
+                                placeholder="Brief summary of your message" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="messageBody">Your Message <span class="req">*</span></label>
+                            <textarea id="messageBody" name="Message" class="form-control"
+                                placeholder="Tell us how we can help you..." required></textarea>
+                        </div>
+
+                        <div class="form-consent">
+                            <input type="checkbox" id="consentCheck" name="Consent" value="Yes" required />
+                            <label for="consentCheck"
+                                style="text-transform: none; font-family: inherit; font-size: 13.5px; font-weight: 400; letter-spacing: normal; color: var(--text-muted); margin: 0;">
+                                I consent to Ignite Education Innovation contacting me regarding this inquiry and
+                                storing my details
+                                securely in line with their privacy policy.
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary form-submit-btn">Send Message &rarr;</button>
+
+                        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+                    </form>
+
+                    <p class="privacy-note">Your information is confidential and will only be used to respond to your
+                        inquiry. We
+                        never share your data with third parties.</p>
+                </div>
+
+                <!-- ===== CONTACT INFO SIDE PANEL ===== -->
+                <div class="contact-info-panel scroll-reveal-right">
+
+                    <div class="contact-info-card">
+                        <h4><span class="info-icon">HQ</span> Our Office</h4>
+                        <p>
+                            <strong>Ignite Education Innovation</strong><br />
+                            Plot 29, Gulu Avenue<br />
+                            (Above Cynibel Supermarket)<br />
+                            Gulu City, Northern Uganda
+                        </p>
+                    </div>
+
+                    <div class="contact-info-card">
+                        <h4><span class="info-icon">@</span> Email &amp; Phone</h4>
+                        <p style="margin-bottom: 8px;">
+                            <strong>General Inquiries:</strong><br />
+                            <a href="mailto:info@iei.co.ug">info@iei.co.ug</a>
+                        </p>
+                        <p>
+                            <strong>Office Phone:</strong><br />
+                            <a href="tel:+256700000000">+256 700 000 000</a>
+                        </p>
+                    </div>
+
+                    <div class="contact-info-card">
+                        <h4><span class="info-icon">HR</span> Office Hours</h4>
+                        <ul class="contact-hours">
+                            <li><span>Monday – Friday</span><strong>8:30 AM – 5:30 PM</strong></li>
+                            <li><span>Saturday</span><strong>9:00 AM – 1:00 PM</strong></li>
+                            <li><span>Sunday &amp; Holidays</span><strong>Closed</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="contact-info-card" style="padding: 0; overflow: hidden;">
+                        <div class="contact-map-mini">
+                            <iframe title="Ignite Education Innovation Office Location on Google Maps"
+                                src="https://maps.google.com/maps?q=Plot+29+Gulu+Avenue+Gulu+City+Uganda&t=m&z=16&ie=UTF8&iwloc=&output=embed"
+                                loading="lazy" allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-card"
+                        style="background: var(--deep-navy); border-color: var(--deep-navy);">
+                        <h4 style="color: var(--pure-white);"><span class="info-icon"
+                                style="background: rgba(255,255,255,0.15); color: var(--brand-orange-light);">→</span>
+                            Prefer to Visit?</h4>
+                        <p style="color: #D1E2EC; margin-bottom: 16px;">Walk-ins are welcome during office hours. Come
+                            speak with
+                            our career coaches and SME mentors in person.</p>
+                        <a href="https://maps.google.com/?q=Plot+29+Gulu+Avenue+Gulu+City+Uganda" target="_blank"
+                            rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;">Open Directions
+                            &rarr;</a>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html">
+                        <img src="Ignite-Main-Logo.png" alt="Ignite Education Innovation Logo" class="brand-logo-img" />
+                    </a>
+                    <p>Connecting youth, job seekers, and small businesses in Northern Uganda to practical skills,
+                        mentorship, and
+                        sustainable employment opportunities.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About &amp; Map</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="divisions.html">Key Divisions</a></li>
+                        <li><a href="impact.html">Impact &amp; Numbers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Media &amp; Strategy</h4>
+                    <ul>
+                        <li><a href="gallery.html">Photo Gallery</a></li>
+                        <li><a href="stories.html">Video Stories</a></li>
+                        <li><a href="mandate.html">Our Mandate</a></li>
+                        <li><a href="mission.html">Mission &amp; Values</a></li>
+                        <li><a href="approach.html">Our Approach</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Headquarters</h4>
+                    <div class="footer-contact-item">
+                        <strong>Gulu Office</strong>
+                        Plot 29, Gulu Avenue<br />
+                        (Above Cynibel Supermarket)<br />
+                        Gulu City, Northern Uganda
+                    </div>
+                    <div class="footer-contact-item">
+                        <strong>Email Us</strong>
+                        <a href="mailto:pilesretelling@gmail.com" style="color: var(--brand-orange);">info@iei.co.ug</a>
+                    </div>
+                    <div class="footer-contact-item">
+                        <strong>Contact Page</strong>
+                        <a href="contact.html" style="color: var(--brand-orange);">Send a message &rarr;</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-base">
+                <p>&copy; 2026 Ignite Education Innovation. All rights reserved.</p>
+                <p><a href="contact.html" style="color: var(--brand-orange); font-weight: 600;">Contact Us &rarr;</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        /* Contact form UX: inline status + native validation feedback */
+        (function () {
+            var form = document.getElementById('igniteContactForm');
+            var status = document.getElementById('formStatus');
+            if (!form) return;
+
+            // Show success banner if redirected back with ?sent=true
+            var params = new URLSearchParams(window.location.search);
+            if (params.get('sent') === 'true') {
+                status.className = 'form-status success';
+                status.textContent = '✅ Thank you! Your message has been sent to info@iei.co.ug. Our team will respond within 1–2 business days.';
+                form.reset();
+                status.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            form.addEventListener('submit', function (e) {
+                if (!form.checkValidity()) {
+                    e.preventDefault();
+                    status.className = 'form-status error';
+                    status.textContent = '⚠️ Please complete all required fields, including selecting a reason for contact and accepting the consent checkbox.';
+                    status.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+        })();
+    </script>
+</body>
+
+</html>

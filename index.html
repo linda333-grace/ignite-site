@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ignite Education Innovation · Practical Career &amp; Enterprise Skills in Northern Uganda</title>
+  <meta name="description"
+    content="Ignite Education Innovation empowers youth, job seekers, and small businesses in Northern Uganda through practical skills training, career counselling, and enterprise mentorship." />
+
+  <!-- Preload first hero image for immediate zero-delay display -->
+  <link rel="preload" as="image" href="web_hero_1.jpg" />
+
+  <!-- Instant check for first visit only preloader -->
+  <script>
+    try {
+      if (sessionStorage.getItem('ignite_preloader_seen')) {
+        document.documentElement.classList.add('preloader-dismissed');
+      }
+    } catch (e) { }
+  </script>
+
+  <!-- Core Design System -->
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Specific Home Hero Styles */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background: #0d1b24;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center 25%;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-slide.active {
+      opacity: 0.75;
+      transform: scale(1);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(15, 34, 48, 0.94) 28%, rgba(27, 59, 80, 0.65) 60%, rgba(27, 59, 80, 0.2) 100%);
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      align-items: center;
+      gap: 60px;
+      padding: 80px 0;
+    }
+
+    .hero-text {
+      max-width: 720px;
+    }
+
+    .hero-badge {
+      font-family: var(--font-display);
+      color: var(--brand-orange-light);
+      text-transform: uppercase;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 44px;
+      height: 2px;
+      background: var(--brand-orange-light);
+    }
+
+    .hero-text h1 {
+      font-size: clamp(42px, 5.2vw, 76px);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+      color: var(--pure-white);
+    }
+
+    .hero-text h1 em {
+      color: var(--brand-orange-light);
+      font-style: normal;
+    }
+
+    .hero-text p {
+      font-size: 19px;
+      line-height: 1.7;
+      color: #D1E2EC;
+      margin-bottom: 38px;
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-control {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: flex-end;
+    }
+
+    .hero-dot {
+      cursor: pointer;
+      text-align: right;
+      padding-right: 24px;
+      border-right: 2px solid rgba(255, 255, 255, 0.18);
+      transition: var(--transition);
+    }
+
+    .hero-dot h4 {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.55);
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .hero-dot.active {
+      border-right-color: var(--brand-orange-light);
+    }
+
+    .hero-dot.active h4 {
+      color: var(--brand-orange-light);
+      transform: translateX(-6px);
+    }
+
+    /* Track System */
+    .track-grid {
+      display: grid;
+      grid-template-columns: 0.7fr 1.3fr;
+      gap: 40px;
+      margin-top: 48px;
+    }
+
+    .track-triggers {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .track-btn {
+      background: var(--pure-white);
+      border: 1px solid var(--border-subtle);
+      text-align: left;
+      padding: 22px 26px;
+      border-radius: 18px;
+      color: var(--text-secondary);
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: var(--transition);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .track-btn small {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .track-btn:hover {
+      border-color: var(--brand-orange);
+      color: var(--deep-navy);
+      transform: translateX(4px);
+    }
+
+    .track-btn.active {
+      background: var(--deep-navy);
+      color: var(--pure-white);
+      border-color: var(--deep-navy);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .track-btn.active small {
+      color: var(--brand-orange-light);
+    }
+
+    .track-viewport {
+      background: var(--pure-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 28px;
+      padding: 44px 48px;
+      min-height: 360px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .track-panel {
+      display: none;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 36px;
+    }
+
+    .track-panel.active {
+      display: grid;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .track-node h4 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: var(--deep-navy);
+    }
+
+    .track-node p {
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    /* Partner Strip & Institutional Showcase */
+    .partner-area {
+      margin-top: 52px;
+      padding-top: 38px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      text-align: center;
+    }
+
+    .partner-area-label {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--brand-orange-light);
+      margin-bottom: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .partner-area-label::before,
+    .partner-area-label::after {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .partner-strip {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .partner-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      padding: 14px 26px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  background 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .partner-item:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(232, 93, 26, 0.55);
+      transform: translateY(-5px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38), 0 0 24px rgba(232, 93, 26, 0.22);
+    }
+
+    .partner-logo-box {
+      width: 62px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 6px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+      transition: transform 0.3s ease;
+    }
+
+    .partner-item:hover .partner-logo-box {
+      transform: scale(1.08) rotate(-1deg);
+    }
+
+    .partner-logo {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .partner-icon-box {
+      background: linear-gradient(135deg, rgba(232, 93, 26, 0.15) 0%, rgba(255, 255, 255, 0.1) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--brand-orange-light);
+    }
+
+    .partner-icon {
+      width: 30px;
+      height: 30px;
+      stroke: var(--brand-orange-light);
+    }
+
+    .partner-text {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .partner-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--pure-white);
+      letter-spacing: 0.02em;
+      transition: var(--transition);
+      line-height: 1.25;
+    }
+
+    .partner-item:hover .partner-name {
+      color: var(--brand-orange-light);
+    }
+
+    .partner-subtext {
+      font-size: 12.5px;
+      color: #C0D3DF;
+      letter-spacing: 0.01em;
+      font-weight: 500;
+    }
+
+    /* Feature Grid */
+    .feature-item {
+      background: var(--pure-white);
+      border-radius: 24px;
+      padding: 36px 30px;
+      border: 1px solid var(--border-subtle);
+      transition: var(--transition);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .feature-item:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-soft);
+      border-color: rgba(232, 93, 26, 0.2);
+    }
+
+    .feature-item .illustration {
+      font-size: 32px;
+      margin-bottom: 14px;
+      display: inline-block;
+      color: var(--brand-orange);
+    }
+
+    .feature-item h3 {
+      font-size: 21px;
+      margin-bottom: 10px;
+      color: var(--deep-navy);
+    }
+
+    .feature-item p {
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    /* Founder preview */
+    .founder-remark {
+      font-family: var(--font-display);
+      font-size: 24px;
+      line-height: 1.5;
+      color: var(--deep-navy);
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    /* Responsive Styles for Homepage Specific Elements */
+    @media (max-width: 960px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding: 40px 0 60px;
+      }
+
+      .hero-control {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+      }
+
+      .hero-dot {
+        padding: 8px 14px;
+        border-right: none;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        border-radius: 6px;
+        background: rgba(15, 34, 48, 0.5);
+        text-align: left;
+      }
+
+      .hero-dot.active {
+        border-bottom-color: var(--brand-orange-light);
+        background: rgba(15, 34, 48, 0.85);
+      }
+
+      .hero-dot.active h4 {
+        transform: none;
+      }
+
+      .track-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .partner-strip {
+        justify-content: center;
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-text h1 {
+        font-size: 34px;
+        line-height: 1.15;
+      }
+
+      .hero-text p {
+        font-size: 16px;
+        margin-bottom: 24px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .hero-control {
+        display: none;
+      }
+
+      .track-viewport {
+        padding: 24px 18px;
+        border-radius: 20px;
+      }
+
+      .track-panel {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .partner-strip {
+        gap: 16px;
+      }
+
+      .partner-item {
+        width: 100%;
+        max-width: 380px;
+        justify-content: flex-start;
+        padding: 12px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body class="dark-hero">
+  <!-- ===== PRELOADER WITH LOGO ===== -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-inner">
+      <img src="Ignite-Main-Logo.png" alt="Ignite Education Innovation" class="preloader-logo" />
+      <div class="preloader-track">
+        <div class="preloader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== GLOBAL HEADER ===== -->
+  <header class="global-header" id="mainHeader">
+    <div class="header-inner">
+      <a href="index.html" class="logo-container">
+        <img src="Ignite-Main-Logo.png" alt="Ignite Education Innovation Logo" class="brand-logo-img" />
+      </a>
+      <ul class="nav-list">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About &amp; Map</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="divisions.html">Divisions</a></li>
+        <li><a href="impact.html">Impact</a></li>
+        <li><a href="stories.html">Stories</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="mandate.html">Mandate</a></li>
+        <li><a href="mission.html">Mission</a></li>
+        <li><a href="approach.html">Approach</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="header-right">
+        <a href="contact.html" class="header-cta">Contact Us</a>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MOBILE NAV DRAWER ===== -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+  <div class="mobile-nav" id="mobileNav">
+    <div>
+      <div style="margin-bottom: 24px;">
+        <img src="Ignite-Main-Logo.png" alt="Ignite Logo" style="height: 38px;" />
+      </div>
+      <ul>
+        <li><a href="index.html" class="mobile-link active">Home</a></li>
+        <li><a href="about.html" class="mobile-link">About &amp; Map</a></li>
+        <li><a href="services.html" class="mobile-link">Services</a></li>
+        <li><a href="divisions.html" class="mobile-link">Divisions</a></li>
+        <li><a href="impact.html" class="mobile-link">Impact</a></li>
+        <li><a href="stories.html" class="mobile-link">Stories</a></li>
+        <li><a href="gallery.html" class="mobile-link">Gallery</a></li>
+        <li><a href="mandate.html" class="mobile-link">Mandate</a></li>
+        <li><a href="mission.html" class="mobile-link">Mission</a></li>
+        <li><a href="approach.html" class="mobile-link">Approach</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <a href="about.html#visit-us" class="btn btn-primary mobile-cta mobile-link" style="width: 100%;">Visit Our
+        Office</a>
+    </div>
+  </div>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero">
+    <div class="hero-bg">
+      <!-- Fast web-optimized images for instant zero-delay loading -->
+      <div class="hero-slide active" style="background-image: url('web_hero_1.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('web_hero_2.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('web_hero_3.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('web_hero_4.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('web_hero_5.jpg');"></div>
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+      <div class="hero-text">
+        <span class="hero-badge scroll-reveal">Practical Education &amp; Enterprise</span>
+        <h1 class="scroll-reveal delay-100">Empowering Youth &amp; Careers <em>Across Northern Uganda</em></h1>
+        <p class="scroll-reveal delay-200">Ignite Education Innovation connects graduates, job seekers, and local
+          entrepreneurs to practical skills, career mentorship, and sustainable employment opportunities.</p>
+        <div class="hero-actions scroll-reveal delay-300">
+          <a href="services.html" class="btn btn-primary">Our Programs</a>
+          <a href="stories.html" class="btn btn-secondary">Watch Video Stories</a>
+        </div>
+      </div>
+      <div class="hero-control scroll-reveal-right delay-200">
+        <div class="hero-dot active" onclick="switchHero(0)">
+          <h4>01 / Career Coaching</h4>
+        </div>
+        <div class="hero-dot" onclick="switchHero(1)">
+          <h4>02 / Employer Partnerships</h4>
+        </div>
+        <div class="hero-dot" onclick="switchHero(2)">
+          <h4>03 / Practical Training</h4>
+        </div>
+        <div class="hero-dot" onclick="switchHero(3)">
+          <h4>04 / Small Business Growth</h4>
+        </div>
+        <div class="hero-dot" onclick="switchHero(4)">
+          <h4>05 / Leadership Vision</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CORE DIRECTIVE / MANDATE ===== -->
+  <section class="section" id="mandate">
+    <div class="container">
+      <div class="scroll-reveal">
+        <span class="section-label">01 / Our Core Purpose</span>
+        <h2 class="section-title">How We Help You Succeed</h2>
+      </div>
+      <div class="grid-two">
+        <div class="image-frame scroll-reveal-left">
+          <img src="0S6A5262 copy 2.jpg.jpeg" alt="Ignite Education Innovation Strategic Partnership" />
+        </div>
+        <div class="card-stack">
+          <div class="card-premium scroll-reveal-right">
+            <h3 style="font-size: 21px; color: var(--deep-navy); margin-bottom: 8px;">
+              <span style="color: var(--brand-orange); font-size: 16px; margin-right: 8px;">01</span>Job &amp; Career
+              Preparation
+            </h3>
+            <p>We replace abstract theory with real, job-ready skills — from professional resume writing to interview
+              confidence — that corporate employers actively look for.</p>
+          </div>
+          <div class="card-premium scroll-reveal-right delay-100">
+            <h3 style="font-size: 21px; color: var(--deep-navy); margin-bottom: 8px;">
+              <span style="color: var(--brand-orange); font-size: 16px; margin-right: 8px;">02</span>Small Business
+              Mentorship
+            </h3>
+            <p>We provide young entrepreneurs with practical tools to launch, manage finances, access new markets, and
+              grow profitable local enterprises.</p>
+          </div>
+          <div class="card-premium scroll-reveal-right delay-200">
+            <h3 style="font-size: 21px; color: var(--deep-navy); margin-bottom: 8px;">
+              <span style="color: var(--brand-orange); font-size: 16px; margin-right: 8px;">03</span>Direct Employer
+              Linkages
+            </h3>
+            <p>We build active bridges between university graduates, multinational companies, and public institutions to
+              place qualified candidates straight into jobs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FUNCTIONAL DIVISIONS ===== -->
+  <section class="section section-alt" id="divisions">
+    <div class="container">
+      <div class="scroll-reveal">
+        <span class="section-label">02 / What We Do</span>
+        <h2 class="section-title">Specialized Programs &amp; Divisions</h2>
+      </div>
+      <div class="track-grid">
+        <div class="track-triggers scroll-reveal-left">
+          <button class="track-btn active" onclick="activateTrack('career', this)">
+            Career Integration Network
+            <small>Workforce Guidance &amp; Placement</small>
+          </button>
+          <button class="track-btn" onclick="activateTrack('business', this)">
+            Small Business Accelerator
+            <small>Enterprise Growth &amp; Incubation</small>
+          </button>
+        </div>
+        <div class="track-viewport scroll-reveal-right">
+          <div class="track-panel active" id="career">
+            <div class="track-node">
+              <h4>CV &amp; Professional Profiling</h4>
+              <p>One-on-one coaching to craft modern CVs, professional LinkedIn profiles, and compelling cover letters
+                that capture employers' attention.</p>
+            </div>
+            <div class="track-node">
+              <h4>Career Path Counselling</h4>
+              <p>Personalized guidance helping students align their passions and educational background with high-demand
+                industries.</p>
+            </div>
+            <div class="track-node">
+              <h4>Internship &amp; Job Placement</h4>
+              <p>Direct placement pipelines connecting skilled candidates to active job openings and industrial training
+                internships.</p>
+            </div>
+            <div class="track-node">
+              <h4>Interview Preparation</h4>
+              <p>Mock interviews, workplace etiquette training, and communication skills to help candidates succeed in
+                hiring evaluations.</p>
+            </div>
+          </div>
+          <div class="track-panel" id="business">
+            <div class="track-node">
+              <h4>Business Growth Blueprints</h4>
+              <p>Practical step-by-step guidance on bookkeeping, business formalization, product pricing, and customer
+                retention.</p>
+            </div>
+            <div class="track-node">
+              <h4>Modern Digital Tools</h4>
+              <p>Hands-on workshops teaching small business owners how to use accounting apps, social media marketing,
+                and inventory tools.</p>
+            </div>
+            <div class="track-node">
+              <h4>Access to Capital Networks</h4>
+              <p>Connecting verified local businesses to micro-finance institutions, grant funds, and investor networks.
+              </p>
+            </div>
+            <div class="track-node">
+              <h4>Peer Entrepreneur Forums</h4>
+              <p>Regular meetups for small business owners to exchange practical tips, share suppliers, and form
+                business partnerships.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== IMPACT & NUMBERS (WITH BACKGROUND IMAGE) ===== -->
+  <section class="section section-bg-wrap" id="impact" style="background-image: url('web_event_1.jpg');">
+    <div class="section-bg-overlay"></div>
+    <div class="container">
+      <div class="scroll-reveal" style="text-align: center; max-width: 720px; margin: 0 auto;">
+        <span class="section-label" style="justify-content: center;">03 / Measurable Impact</span>
+        <h2 class="section-title">Real Results for Real People</h2>
+        <p class="section-subtitle">Our programs are evaluated by tangible, long-term employment and business outcomes
+          across Gulu and the surrounding sub-counties.</p>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card scroll-reveal">
+          <div class="metric-number" data-counter-target="87" data-suffix="%">87%</div>
+          <div class="metric-label">Placement Rate</div>
+          <div class="metric-desc">Trained candidates placed in jobs or internships within 6 months</div>
+        </div>
+        <div class="metric-card scroll-reveal delay-100">
+          <div class="metric-number" data-counter-target="200" data-suffix="+">200+</div>
+          <div class="metric-label">Small Businesses Mentored</div>
+          <div class="metric-desc">Local enterprises supported with growth blueprints and capital links</div>
+        </div>
+        <div class="metric-card scroll-reveal delay-200">
+          <div class="metric-number" data-counter-target="1200" data-suffix="+">1,200+</div>
+          <div class="metric-label">Youth &amp; Professionals Trained</div>
+          <div class="metric-desc">Equipped with practical skills across career and technical cohorts</div>
+        </div>
+      </div>
+
+      <!-- Partner Strip & Logos -->
+      <div class="partner-area scroll-reveal delay-300">
+        <div class="partner-area-label">Institutional &amp; Academic Partners</div>
+        <div class="partner-strip">
+          <a href="https://gu.ac.ug" target="_blank" rel="noopener noreferrer" class="partner-item" title="Visit Gulu University Website">
+            <div class="partner-logo-box">
+              <img src="gulu-university-logo.png" alt="Gulu University Logo" class="partner-logo" width="60" height="66" loading="lazy" />
+            </div>
+            <div class="partner-text">
+              <span class="partner-name">Gulu University</span>
+              <span class="partner-subtext">Higher Education Partner</span>
+            </div>
+          </a>
+
+          <div class="partner-item" title="Ministry of Education &amp; Sports">
+            <div class="partner-logo-box partner-icon-box">
+              <svg class="partner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                <path d="M12 6v6"></path>
+                <path d="M9 9h6"></path>
+              </svg>
+            </div>
+            <div class="partner-text">
+              <span class="partner-name">Ministry of Education</span>
+              <span class="partner-subtext">Public Sector Governance</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED VIDEO STORIES PREVIEW (NEW) ===== -->
+  <section class="section section-alt" id="stories-preview">
+    <div class="container">
+      <div
+        style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; flex-wrap: wrap; gap: 20px;">
+        <div class="scroll-reveal">
+          <span class="section-label">04 / Voices of Transformation</span>
+          <h2 class="section-title" style="margin-bottom: 0;">Featured Video Stories</h2>
+        </div>
+        <div class="scroll-reveal delay-100">
+          <a href="stories.html" class="btn btn-outline">Watch All Stories &rarr;</a>
+        </div>
+      </div>
+
+      <div class="grid-three">
+        <!-- Story 1 -->
+        <div class="story-video-card scroll-reveal" data-video-title="From Graduate to Team Lead: Mary's Journey"
+          data-video-desc="Mary shares how practical CV coaching and direct employer introductions helped her lead a regional tech operations team."
+          data-video-url="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+          data-is-embed="false">
+          <div class="video-thumb-container">
+            <img src="0S6A5165 copy.jpg.jpeg" alt="Mary - Career Transformation Story" />
+            <div class="video-play-btn"></div>
+            <span class="video-duration">3:45 min</span>
+          </div>
+          <div class="story-card-body">
+            <div>
+              <span class="story-tag">Career Journey</span>
+              <h3 class="story-title" style="font-size: 18px;">From Graduate to Team Lead</h3>
+              <p class="story-quote">“Ignite gave me the interview preparation that turned rejections into three job
+                offers.”</p>
+            </div>
+            <div class="story-author">
+              <div class="story-author-name">Mary A. &bull; Operations Lead</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Story 2 -->
+        <div class="story-video-card scroll-reveal delay-100"
+          data-video-title="Small Farm, Big Vision: James's Business Acceleration"
+          data-video-desc="Learn how James turned his family's small farm into a thriving cooperative supplying commercial hotels in Gulu."
+          data-video-url="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
+          data-is-embed="false">
+          <div class="video-thumb-container">
+            <img src="1788840747483.jpg" alt="James - Agribusiness SME Story" />
+            <div class="video-play-btn"></div>
+            <span class="video-duration">4:20 min</span>
+          </div>
+          <div class="story-card-body">
+            <div>
+              <span class="story-tag">Agribusiness Growth</span>
+              <h3 class="story-title" style="font-size: 18px;">Small Farm, Big Vision</h3>
+              <p class="story-quote">“The SME accelerator taught me practical bookkeeping and how to win hotel supply
+                contracts.”</p>
+            </div>
+            <div class="story-author">
+              <div class="story-author-name">James O. &bull; GreenHarvest Produce</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Story 3 -->
+        <div class="story-video-card scroll-reveal delay-200"
+          data-video-title="Teacher Turned Entrepreneur: Grace's Tutoring Center"
+          data-video-desc="Grace explains how structured business blueprints helped her launch an educational center employing five full-time teachers."
+          data-video-url="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+          data-is-embed="false">
+          <div class="video-thumb-container">
+            <img src="1788840747962.jpg" alt="Grace - Enterprise Story" />
+            <div class="video-play-btn"></div>
+            <span class="video-duration">3:15 min</span>
+          </div>
+          <div class="story-card-body">
+            <div>
+              <span class="story-tag">Education Enterprise</span>
+              <h3 class="story-title" style="font-size: 18px;">Teacher Turned Entrepreneur</h3>
+              <p class="story-quote">“With Ignite's blueprint, I formalized my center and now employ five dedicated
+                teachers.”</p>
+            </div>
+            <div class="story-author">
+              <div class="story-author-name">Grace L. &bull; BrightStart Hub</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED GALLERY PREVIEW (NEW) ===== -->
+  <section class="section" id="gallery-preview">
+    <div class="container">
+      <div
+        style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; flex-wrap: wrap; gap: 20px;">
+        <div class="scroll-reveal">
+          <span class="section-label">05 / Visual Showcase</span>
+          <h2 class="section-title" style="margin-bottom: 0;">Moments in the Field &amp; Classroom</h2>
+        </div>
+        <div class="scroll-reveal delay-100">
+          <a href="gallery.html" class="btn btn-primary">View Full 20+ Photo Gallery &rarr;</a>
+        </div>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-card scroll-reveal" data-category="partnerships" data-full-src="0S6A5157.JPG.jpeg"
+          data-title="Regional Multi-Sector Forum"
+          data-caption="University and industry leaders building shared pathways for youth employment.">
+          <div class="gallery-thumb-wrap">
+            <span class="gallery-card-badge">Conferences</span>
+            <img src="0S6A5157.JPG.jpeg" alt="Regional Multi-Sector Forum" loading="lazy" />
+          </div>
+          <div class="gallery-card-info">
+            <h3 class="gallery-card-title">Regional Multi-Sector Forum</h3>
+            <p class="gallery-card-caption">Aligning education with active market demands.</p>
+          </div>
+        </div>
+
+        <div class="gallery-card scroll-reveal delay-100" data-category="workshops"
+          data-full-src="0S6A5170 copy.jpg.jpeg" data-title="Collaborative Problem Solving"
+          data-caption="Youth working in teams to solve hands-on practical business challenges.">
+          <div class="gallery-thumb-wrap">
+            <span class="gallery-card-badge">Workshops</span>
+            <img src="0S6A5170 copy.jpg.jpeg" alt="Collaborative Problem Solving" loading="lazy" />
+          </div>
+          <div class="gallery-card-info">
+            <h3 class="gallery-card-title">Collaborative Problem Solving</h3>
+            <p class="gallery-card-caption">Fostering critical thinking and teamwork.</p>
+          </div>
+        </div>
+
+        <div class="gallery-card scroll-reveal delay-200" data-category="community" data-full-src="1788840747308.jpg"
+          data-title="Community Training Cohort"
+          data-caption="Grassroots youth participants completing foundational career skills in Gulu.">
+          <div class="gallery-thumb-wrap">
+            <span class="gallery-card-badge">Community</span>
+            <img src="1788840747308.jpg" alt="Community Training Cohort" loading="lazy" />
+          </div>
+          <div class="gallery-card-info">
+            <h3 class="gallery-card-title">Community Training Cohort</h3>
+            <p class="gallery-card-caption">Bringing practical skills directly to local youth.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOUNDER'S VISION ===== -->
+  <section class="section section-alt" id="founder">
+    <div class="container">
+      <div class="scroll-reveal">
+        <span class="section-label">06 / Leadership &amp; Vision</span>
+        <h2 class="section-title">The Architect Behind the Mission</h2>
+      </div>
+      <div class="founder-grid grid-two" style="grid-template-columns: 0.8fr 1.2fr; align-items: center;">
+        <div class="image-frame scroll-reveal-left" style="border-radius: 28px; max-width: 420px;">
+          <img src="ignitefounder.jpeg" alt="Mr. Richard - Founder & Executive Director" />
+        </div>
+        <div class="scroll-reveal-right">
+          <div class="founder-remark">
+            “<strong>Building systems, not just schools</strong> — sustainable change requires operational pathways that
+            outlast any single short-term project.”
+          </div>
+          <p style="margin-bottom: 24px;">Mr. Richard founded Ignite Education Innovation to make career advancement
+            equitable and accessible. By bringing together educators, local employers, and ambitious youth, Ignite is
+            laying durable economic foundations across Northern Uganda.</p>
+          <div class="founder-meta">
+            <h4 style="font-size: 22px; color: var(--deep-navy);">Mr. Richard</h4>
+            <span style="font-size: 15px; color: var(--brand-orange); font-weight: 600;">Founder &amp; Executive
+              Director, Ignite Education Innovation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MISSION & CALL TO ACTION BANNER (WITH BACKGROUND IMAGE) ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner-card scroll-reveal-scale" style="background-image: url('web_panel_1.jpg');">
+        <div class="cta-banner-overlay"></div>
+        <div class="cta-banner-content">
+          <div class="grid-two" style="gap: 48px; align-items: center;">
+            <div>
+              <span class="cta-badge">Our Driving Mission</span>
+              <h2 class="cta-title">Accessible &amp; Equitable Career Growth for All</h2>
+              <p class="cta-desc">
+                We empower and connect individuals in Northern Uganda for meaningful, long-term employment and small
+                business success — turning ambitions into sustainable livelihoods.
+              </p>
+            </div>
+            <div class="cta-actions">
+              <a href="about.html" class="btn btn-primary btn-large">Our Full Story &rarr;</a>
+              <a href="services.html" class="btn btn-outline-white btn-large">Explore Programs</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HEADQUARTERS & INTERACTIVE MAP PREVIEW ===== -->
+  <section class="section section-alt" id="map-preview">
+    <div class="container">
+      <div class="scroll-reveal">
+        <span class="section-label">07 / Visit Our Office</span>
+        <h2 class="section-title">Headquarters in Gulu City</h2>
+        <p class="section-subtitle">Conveniently located on Gulu Avenue. We welcome students, job seekers, and partners
+          to visit our team.</p>
+      </div>
+
+      <div class="map-section-wrapper scroll-reveal-scale">
+        <div class="map-container-card">
+          <iframe class="google-map-iframe" title="Ignite Education Innovation Headquarters on Google Maps"
+            src="https://maps.google.com/maps?q=Plot+29+Gulu+Avenue+Gulu+City+Uganda&t=m&z=16&ie=UTF8&iwloc=&output=embed"
+            loading="lazy" allowfullscreen>
+          </iframe>
+        </div>
+        <div class="location-info-card">
+          <div>
+            <span class="location-badge">Headquarters Hub</span>
+            <h3 class="location-title">Plot 29, Gulu Avenue</h3>
+            <div class="location-address-box">
+              <div class="loc-item">
+                <div class="loc-icon" style="font-weight: bold;">HQ</div>
+                <div class="loc-text">
+                  <strong>Physical Location</strong>
+                  <p>Above Cynibel Supermarket<br />Gulu City, Northern Uganda</p>
+                </div>
+              </div>
+              <div class="loc-item">
+                <div class="loc-icon" style="font-weight: bold;">HR</div>
+                <div class="loc-text">
+                  <strong>Office Hours</strong>
+                  <p>Mon - Fri: 8:30 AM – 5:30 PM<br />Saturday: 9:00 AM – 1:00 PM</p>
+                </div>
+              </div>
+              <div class="loc-item">
+                <div class="loc-icon" style="font-weight: bold;">@</div>
+                <div class="loc-text">
+                  <strong>Direct Inquiries</strong>
+                  <p>info@iei.co.ug</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="map-actions">
+            <a href="https://maps.google.com/?q=Plot+29+Gulu+Avenue+Gulu+City+Uganda" target="_blank"
+              rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;">
+              Open Directions in Google Maps &rarr;
+            </a>
+            <a href="https://maps.google.com/?q=Plot+29+Gulu+Avenue+Gulu+City+Uganda&t=k" target="_blank"
+              rel="noopener noreferrer" class="btn btn-outline" style="width: 100%;">
+              View Satellite Imagery &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html">
+            <img src="Ignite-Main-Logo.png" alt="Ignite Education Innovation Logo" class="brand-logo-img" />
+          </a>
+          <p>Connecting youth, job seekers, and small businesses in Northern Uganda to practical skills, mentorship, and
+            sustainable employment opportunities.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About &amp; Map</a></li>
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="divisions.html">Key Divisions</a></li>
+            <li><a href="impact.html">Impact &amp; Numbers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Media &amp; Strategy</h4>
+          <ul>
+            <li><a href="gallery.html">Photo Gallery</a></li>
+            <li><a href="stories.html">Video Stories</a></li>
+            <li><a href="mandate.html">Our Mandate</a></li>
+            <li><a href="mission.html">Mission &amp; Values</a></li>
+            <li><a href="approach.html">Our Approach</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Headquarters</h4>
+          <div class="footer-contact-item">
+            <strong>Gulu Office</strong>
+            Plot 29, Gulu Avenue<br />
+            (Above Cynibel Supermarket)<br />
+            Gulu City, Northern Uganda
+          </div>
+          <div class="footer-contact-item">
+            <strong>Email Us</strong>
+            info@iei.co.ug
+          </div>
+        </div>
+      </div>
+      <div class="footer-base">
+        <p>&copy; 2026 Ignite Education Innovation. All rights reserved.</p>
+        <p><a href="about.html#visit-us" style="color: var(--brand-orange); font-weight: 600;">Visit our Gulu
+            Headquarters &rarr;</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal (for gallery preview on homepage) -->
+  <div class="lightbox-modal" id="lightboxModal" aria-hidden="true">
+    <div class="lightbox-close-btn" id="lightboxClose" title="Close Lightbox">&times;</div>
+    <div class="lightbox-nav-btn lightbox-prev-btn" id="lightboxPrev" title="Previous Photo">&#10094;</div>
+    <div class="lightbox-nav-btn lightbox-next-btn" id="lightboxNext" title="Next Photo">&#10095;</div>
+    <div class="lightbox-content">
+      <div class="lightbox-img-wrap">
+        <img src="" id="lightboxImg" alt="Expanded view" />
+      </div>
+      <div class="lightbox-details">
+        <div class="lightbox-title" id="lightboxTitle"></div>
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+        <div class="lightbox-counter" id="lightboxCounter"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Modal (for story preview on homepage) -->
+  <div class="video-modal" id="videoModal" aria-hidden="true">
+    <div class="video-modal-dialog">
+      <div class="video-modal-close" id="videoModalClose">&times;</div>
+      <div class="video-modal-player-wrap" id="videoPlayerContainer"></div>
+      <div class="video-modal-info">
+        <h3 class="video-modal-title" id="videoModalTitle">Video Title</h3>
+        <p class="video-modal-desc" id="videoModalDesc">Video description</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Script -->
+  <script src="main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Key Divisions · Ignite Education Innovation</title>
+  <meta name="description" content="Learn about Ignite Education Innovation's core operational divisions: The Career Integration Network and the Small Business Accelerator." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .track-grid {
+      display: grid;
+      grid-template-columns: 0.7fr 1.3fr;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .track-triggers {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .track-btn {
+      background: var(--pure-white);
+      border: 1px solid var(--border-subtle);
+      text-align: left;
+      padding: 22px 26px;
+      border-radius: 18px;
+      color: var(--text-secondary);
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: var(--transition);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .track-btn small {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .track-btn:hover {
+      border-color: var(--brand-orange);
+      color: var(--deep-navy);
+      transform: translateX(4px);
+    }
+
+    .track-btn.active {
+      background: var(--deep-navy);
+      color: var(--pure-white);
+      border-color: var(--deep-navy);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .track-btn.active small {
+      color: var(--brand-orange-light);
+    }
+
+    .track-viewport {
+      background: var(--pure-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 28px;
+      padding: 44px 48px;
+      min-height: 380px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .track-panel {
+      display: none;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 36px;
+    }
+
+    .track-panel.active {
+      display: grid;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .track-node {
+      border-left: 3px solid var(--brand-orange);
+      padding-left: 18px;
+    }
+
+    .node-number {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand-orange);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .track-node h4 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: var(--deep-navy);
+    }
+
+    .track-node p {
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    .division-overview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .division-card {
+      background: var(--pure-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 44px 36px;
+      box-shadow: var(--shadow-subtle);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .division-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-medium);
+      border-color: rgba(232, 93, 26, 0.25);
+    }
+
+    .division-card h3 {
+      font-size: 24px;
+      margin: 14px 0 12px;
+      color: var(--deep-navy);
+    }
+
+    .division-card p {
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 860px) {
+      .track-grid, .division-overview-grid {
+        grid-template-columns: 1fr;
+      }
+      .track-panel.active {
+        grid-template-columns: 1fr;
+      }
+      .track-viewport {
+        padding: 30px 24px;
+      }
+    }
+  </style>
+</head>
+<body class="dark-hero">
+  </div>
+
+  <!-- ===== GLOBAL HEADER ===== -->
+  <header class="global-header" id="mainHeader">
+    <div class="header-inner">
+      <a href="index.html" class="logo-container">
+        <img src="Ignite-Main-Logo.png" alt="Ignite Education Innovation Logo" class="brand-logo-img" />
+      </a>
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About &amp; Map</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="divisions.html" class="active">Divisions</a></li>
+        <li><a href="impact.html">Impact</a></li>
+        <li><a href="stories.html">Stories</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="mandate.html">Mandate</a></li>
+        <li><a href="mission.html">Mission</a></li>
+        <li><a href="approach.html">Approach</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+
+      </ul>
+      <div class="header-right">
+        <a href="about.html#visit-us" class="header-cta">Find Our Office</a>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open mobile menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MOBILE NAV DRAWER ===== -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+  <div class="mobile-nav" id="mobileNav">
+    <div>
+      <div style="margin-bottom: 24px;">
+        <img src="Ignite-Main-Logo.png" alt="Ignite Logo" style="height: 38px;" />
+      </div>
+      <ul>
+        <li><a href="index.html" class="mobile-link">Home</a></li>
+        <li><a href="about.html" class="mobile-link">About &amp; Map</a></li>
+        <li><a href="services.html" class="mobile-link">Services</a></li>
+        <li><a href="divisions.html" class="mobile-link active">Divisions</a></li>
+        <li><a href="impact.html" class="mobile-link">Impact</a></li>
+        <li><a href="stories.html" class="mobile-link">Stories</a></li>
+        <li><a href="gallery.html" class="mobile-link">Gallery</a></li>
+        <li><a href="mandate.html" class="mobile-link">Mandate</a></li>
+        <li><a href="mission.html" class="mobile-link">Mission</a></li>
+        <li><a href="approach.html" class="mobile-link">Approach</a></li>
+        <li><a href="contact.html" class="mobile-link">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <a href="contact.html" class="btn btn-primary mobile-cta mobile-link" style="width: 100%;">Contact Us</a>
+    </div>
+  </div>
+
+  <!-- ===== HERO BANNER ===== -->
+  <section class="hero-inner-page" style="background-image: url('web_panel_1.jpg');">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <span class="section-label scroll-reveal">Core Operational Pillars</span>
+      <h1 class="scroll-reveal delay-100">Our Key <em>Operational Divisions</em></h1>
+      <p class="scroll-reveal delay-200">Two dedicated units designed to equip youth with in-demand workforce skills and empower local entrepreneurs to build thriving businesses.</p>
+    </div>
+  </section>
+
+  <!-- ===== INTERACTIVE TRACK SECTION ===== -->
+  <section class="section section-alt" id="divisions">
+    <div class="container">
+      <div class="scroll-reveal">
+        <span class="section-label">Interactive Explorer</span>
+        <h2 class="section-title">Explore What Each Division Does</h2>
+        <p class="section-subtitle">Click between our two core divisions to see the practical services and training modules delivered under each.</p>
+      </div>
+
+      <div class="track-grid">
+        <div class="track-triggers scroll-reveal-left">
+          <button class="track-btn active" onclick="activateTrack('career', this)">
+            <span>01 / Career Integration Network</span>
+            <small>Workforce Guidance &amp; Placement</small>
+          </button>
+          <button class="track-btn" onclick="activateTrack('business', this)">
+            <span>02 / Small Business Accelerator</span>
+            <small>Enterprise Growth &amp; Incubation</small>
+          </button>
+        </div>
+
+        <div class="track-viewport scroll-reveal-right">
+          <!-- Panel 1 -->
+          <div class="track-panel active" id="career">
+            <div class="track-node">
+              <span class="node-number">Module 01</span>
+              <h4>Professional CV &amp; Profile Building</h4>
+              <p>One-on-one coaching to write compelling resumes, cover letters, and professional profiles that catch employers’ attention.</p>
+            </div>
+            <div class="track-node">
+              <span class="node-number">Module 02</span>
+              <h4>Personalized Career Mapping</h4>
+              <p>In-depth counselling that helps students choose viable, growing career tracks aligned with their individual strengths.</p>
+            </div>
+            <div class="track-node">
+              <span class="node-number">Module 03</span>
+              <h4>Direct Job &amp; Internship Matching</h4>
+              <p>Connecting verified candidates directly with company hiring managers and industrial training placements across the region.</p>
+            </div>
+            <div class="track-node">
+              <span class="node-number">Module 04</span>
+              <h4>Workplace Etiquette &amp; Mentoring</h4>
+              <p>Training in workplace communication, digital tools, time management, and professional teamwork to ensure long-term retention.</p>
+            </div>
+          </div>
+
+          <!-- Panel 2 -->
+          <div class="track-panel" id="business">
+            <div class="track-node">
+              <span class="node-number">Module 01</span>
+              <h4>Step-by-Step Business Plans</h4>
+              <p>Practical blueprints that help founders formalize operations, define clear pricing, and structure daily financial records.</p>
+            </div>
+            <div class="track-node">
+              <span class="node-number">Module 02</span>
+              <h4>Digital Tools &amp; Accounting</h4>
+              <p>Hands-on workshops introducing easy-to-use digital bookkeeping apps, inventory tools, and social media marketing.</p>
+            </div>
+            <div class="track-node">
+              <span class="node-number">Module 03</span>
+              <h4>Enterprise Incubation &amp; Mentorship</h4>
+              <p>Matching small business operators with experienced commercial advisors to solve cash-flow and operational challenges.</p>
+            </div>
+            <div class="track-node">
+              <span class="node-number">Module 04</span>
+              <h4>Connecting to Markets &amp; Capital</h4>
+              <p>Linking local producers and service providers to commercial buyers, hotel supply chains, and micro-loan opportunities.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DIVISION DETAILED OVERVIEW ===== -->
+  <section class="section" id="overview">
+    <div class="container">
+      <div class="scroll-reveal" style="text-align: center; max-width: 720px; margin: 0 auto;">
+        <span class="section-label" style="justify-content: center;">Strategic Focus</span>
+        <h2 class="section-title">Driving Impact in Northern Uganda</h2>
+      </div>
+
+      <div class="division-overview-grid">
+        <div class="pictorial-card scroll-reveal-left">
+          <div class="pictorial-card-img">
+            <span class="pictorial-card-badge">Workforce Readiness</span>
+            <img src="web_hero_5.jpg" alt="Career Integration Network" loading="lazy" />
+          </div>
+          <div class="pictorial-card-content">
+            <div>
+              <h3>Career Integration Network</h3>
+              <p>Our Career Integration Network bridges the gap between academic graduation and professional employment. Through real-world skills workshops, mock interview panels, and trusted employer partnerships, we ensure young people are not just looking for jobs — they are ready to excel from day one.</p>
+            </div>
+            <a href="services.html" class="btn btn-outline" style="align-self: flex-start;">View Career Programs &rarr;</a>
+          </div>
+        </div>
+
+        <div class="pictorial-card scroll-reveal-right">
+          <div class="pictorial-card-img">
+            <span class="pictorial-card-badge">Enterprise Growth</span>
+            <img src="1788840747483.jpg" alt="Small Business Accelerator" loading="lazy" />
+          </div>
+          <div class="pictorial-card-content">
+            <div>
+              <h3>Small Business Accelerator</h3>
+              <p>The Small Business Accelerator provides local entrepreneurs with the knowledge, mentorship, and practical blueprints needed to grow resilient enterprises. From agricultural cooperatives to urban service businesses, we help founders increase sales, create jobs, and access working capital.</p>
+            </div>
+            <a href="services.html" class="btn btn-outline" style="align-self: flex-start;">View Enterprise Programs &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CALL TO ACTION BANNER (WITH BACKGROUND IMAGE) ===== -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="cta-banner-card scroll-reveal-scale" style="background-image: url('web_hero_5.jpg');">
+        <div class="cta-banner-overlay"></div>
+        <div class="cta-banner-content">
+          <div class="grid-two" style="gap: 48px; align-items: center;">
+            <div>
+              <span class="cta-badge">Partner With Us</span>
+              <h2 class="cta-title">Collaborate with Ignite's Divisions</h2>
+              <p class="cta-desc">
+                Whether hiring trained talent or partnering on enterprise development in Northern Uganda, our team provides dedicated coordination and measurable impact.
+              </p>
+            </div>
+            <div class="cta-actions">
+              <a href="about.html#visit-us" class="btn btn-primary btn-large">Connect With Our Team &rarr;</a>
+              <a href="services.html" class="btn btn-outline-white btn-large">Browse Services</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html">
+            <img src="Ignite-Main-Logo.png" alt="Ignite Education Innovation Logo" class="brand-logo-img" />
+          </a>
+          <p>Connecting youth, job seekers, and small businesses in Northern Uganda to practical skills, mentorship, and sustainable employment opportunities.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About &amp; Map</a></li>
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="divisions.html">Key Divisions</a></li>
+            <li><a href="impact.html">Impact &amp; Numbers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Media &amp; Strategy</h4>
+          <ul>
+            <li><a href="gallery.html">Photo Gallery</a></li>
+            <li><a href="stories.html">Video Stories</a></li>
+            <li><a href="mandate.html">Our Mandate</a></li>
+            <li><a href="mission.html">Mission &amp; Values</a></li>
+            <li><a href="approach.html">Our Approach</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Headquarters</h4>
+          <div class="footer-contact-item">
+            <strong>Gulu Office</strong>
+            Plot 29, Gulu Avenue<br />
+            (Above Cynibel Supermarket)<br />
+            Gulu City, Northern Uganda
+          </div>
+          <div class="footer-contact-item">
+            <strong>Email Us</strong>
+            info@iei.co.ug
+          </div>
+        </div>
+      </div>
+      <div class="footer-base">
+        <p>&copy; 2026 Ignite Education Innovation. All rights reserved.</p>
+        <p><a href="about.html#visit-us" style="color: var(--brand-orange); font-weight: 600;">Visit our Gulu Headquarters &rarr;</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

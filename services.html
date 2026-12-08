@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Services · Ignite Education Innovation</title>
+  <meta name="description" content="Explore practical career guidance, internship placements, SME acceleration, and specialized workforce training offered by Ignite Education Innovation in Northern Uganda." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .service-card {
+      background: var(--pure-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 40px 36px;
+      transition: var(--transition);
+      box-shadow: var(--shadow-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-medium);
+      border-color: rgba(232, 93, 26, 0.25);
+    }
+
+    .service-card .icon {
+      font-size: 28px;
+      color: var(--brand-orange);
+      margin-bottom: 16px;
+    }
+
+    .service-card h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+      color: var(--deep-navy);
+    }
+
+    .service-card p {
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .service-card .tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brand-orange);
+      background: var(--brand-orange-soft);
+      padding: 5px 14px;
+      border-radius: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      .service-card[style*="grid-column"] {
+        grid-column: span 1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="dark-hero">
+  </div>
+
+  <!-- ===== GLOBAL HEADER ===== -->
+  <header class="global-header" id="mainHeader">
+    <div class="header-inner">
+      <a href="index.html" class="logo-container">
+        <img src="Ignite-Main-Logo.png" alt="Ignite Education Innovation Logo" class="brand-logo-img" />
+      </a>
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About &amp; Map</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="divisions.html">Divisions</a></li>
+        <li><a href="impact.html">Impact</a></li>
+        <li><a href="stories.html">Stories</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="mandate.html">Mandate</a></li>
+        <li><a href="mission.html">Mission</a></li>
+        <li><a href="approach.html">Approach</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="header-right">
+        <a href="about.html#visit-us" class="header-cta">Find Our Office</a>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open mobile menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MOBILE NAV DRAWER ===== -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+  <div class="mobile-nav" id="mobileNav">
+    <div>
+      <div style="margin-bottom: 24px;">
+        <img src="Ignite-Main-Logo.png" alt="Ignite Logo" style="height: 38px;" />
+      </div>
+      <ul>
+        <li><a href="index.html" class="mobile-link">Home</a></li>
+        <li><a href="about.html" class="mobile-link">About &amp; Map</a></li>
+        <li><a href="services.html" class="mobile-link active">Services</a></li>
+        <li><a href="divisions.html" class="mobile-link">Divisions</a></li>
+        <li><a href="impact.html" class="mobile-link">Impact</a></li>
+        <li><a href="stories.html" class="mobile-link">Stories</a></li>
+        <li><a href="gallery.html" class="mobile-link">Gallery</a></li>
+        <li><a href="mandate.html" class="mobile-link">Mandate</a></li>
+        <li><a href="mission.html" class="mobile-link">Mission</a></li>
+        <li><a href="approach.html" class="mobile-link">Approach</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <a href="about.html#visit-us" class="btn btn-primary mobile-cta mobile-link" style="width: 100%;">Visit Our Office</a>
+    </div>
+  </div>
+
+  <!-- ===== HERO BANNER ===== -->
+  <section class="hero-inner-page" style="background-image: url('web_training_1.jpg');">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <span class="section-label scroll-reveal">What We Offer</span>
+      <h1 class="scroll-reveal delay-100">Practical Services for <em>Careers &amp; Enterprise</em></h1>
+      <p class="scroll-reveal delay-200">From personalized career coaching and CV building to internship placements and small business acceleration — we deliver real support that creates real jobs.</p>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES SECTION ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="scroll-reveal" style="text-align: center; max-width: 720px; margin: 0 auto;">
+        <span class="section-label" style="justify-content: center;">Comprehensive Programs</span>
+        <h2 class="section-title">Support Tailored for Every Step</h2>
+        <p>Whether you are a fresh graduate entering the job hunt, an entrepreneur growing a business, or an employer looking for verified talent.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- 1 -->
+        <div class="pictorial-card scroll-reveal">
+          <div class="pictorial-card-img">
+            <span class="pictorial-card-badge">Guidance</span>
+            <img src="web_counselling_1.jpg" alt="Career Guidance & Counselling" loading="lazy" />
+          </div>
+          <div class="pictorial-card-content">
+            <div>
+              <h3>Career Guidance &amp; Counselling</h3>
+              <p>One-on-one and group career coaching helping students and job seekers assess their strengths, choose viable career paths, and gain workplace confidence.</p>
+            </div>
+            <span class="tag">Personal Guidance</span>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="pictorial-card scroll-reveal delay-100">
+          <div class="pictorial-card-img">
+            <span class="pictorial-card-badge">Planning</span>
+            <img src="web_training_1.jpg" alt="Goals-to-Growth Planning" loading="lazy" />
+          </div>
+          <div class="pictorial-card-content">
+            <div>
+              <h3>Goals-to-Growth Action Plans</h3>
+              <p>Translating career and business ambitions into practical, step-by-step roadmaps aligned with regional job market demands.</p>
+            </div>
+            <span class="tag">Action Plans</span>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="pictorial-card scroll-reveal">
+          <div class="pictorial-card-img">
+            <span class="pictorial-card-badge">Placement</span>
+            <img src="web_event_1.jpg" alt="Internship & Job Placement" loading="lazy" />
+          </div>
+          <div class="pictorial-card-content">
+            <div>
+              <h3>Internships &amp; Job Placement</h3>
+              <p>Direct placement pipelines connecting qualified candidates to active employer job openings and industrial training placements across Northern Uganda.</p>
+            </div>
+            <span class="tag">Work Experience</span>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="pictorial-card scroll-reveal delay-100">
+          <div class="pictorial-card-img">
+            <span class="pictorial-card-badge">Enterprise</span>
+            <img src="1788840747483.jpg" alt="Small Business Acceleration" loading="lazy" />
+          </div>
+          <div class="pictorial-card-content">
+            <div>
+              <h3>Small Business Acceleration</h3>
+              <p>Assisting local entrepreneurs with practical business plans, financial bookkeeping methods, customer marketing, and access to capital.</p>
+            </div>
+            <span class="tag">Enterprise Support</span>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="pictorial-card scroll-reveal">
+          <div class="pictorial-card-img">
+            <span class="pictorial-card-badge">Workplace Tools</span>
+            <img src="web_training_2.jpg" alt="Workplace Skills & Digital Training" loading="lazy" />
+          </div>
+          <div class="pictorial-card-content">
+            <div>
+              <h3>Workplace Skills &amp; Digital Training</h3>
+              <p>Practical workshops teaching essential business software, professional email etiquette, and client communication for competitive hiring.</p>
+            </div>
+            <span class="tag">Hands-On Skills</span>
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="pictorial-card scroll-reveal delay-100">
+          <div class="pictorial-card-img">
+            <span class="pictorial-card-badge">Mentoring</span>
+            <img src="web_hero_4.jpg" alt="Ongoing Mentorship" loading="lazy" />
+          </div>
+          <div class="pictorial-card-content">
+            <div>
+              <h3>Ongoing Mentorship</h3>
+              <p>Linking emerging young professionals with experienced corporate leaders for long-term career advice, resilience, and personal growth.</p>
+            </div>
+            <span class="tag">Leadership Mentoring</span>
+          </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="pictorial-card scroll-reveal delay-200" style="grid-column: span 2;">
+          <div class="pictorial-card-img" style="aspect-ratio: 21 / 9;">
+            <span class="pictorial-card-badge">Partnership</span>
+            <img src="web_panel_1.jpg" alt="Institutional & University Advisory" loading="lazy" />
+          </div>
+          <div class="pictorial-card-content">
+            <div>
+              <h3>Institutional &amp; University Advisory</h3>
+              <p>Collaborating with regional universities, vocational institutions, and public agencies to design employability initiatives that close the regional skills gap permanently.</p>
+            </div>
+            <span class="tag">Institutional Partnership</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== IMPACT NUMBERS (WITH BACKGROUND IMAGE) ===== -->
+  <section class="section section-bg-wrap" id="impact" style="background-image: url('web_panel_1.jpg');">
+    <div class="section-bg-overlay"></div>
+    <div class="container">
+      <div class="scroll-reveal" style="text-align: center; max-width: 720px; margin: 0 auto;">
+        <span class="section-label" style="justify-content: center;">Proven Results</span>
+        <h2 class="section-title">Our Impact Across the Region</h2>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric-card scroll-reveal">
+          <div class="metric-number" data-counter-target="87" data-suffix="%">87%</div>
+          <div class="metric-label">Placement Rate</div>
+          <div class="metric-desc">Candidates employed or in internships within 6 months</div>
+        </div>
+        <div class="metric-card scroll-reveal delay-100">
+          <div class="metric-number" data-counter-target="200" data-suffix="+">200+</div>
+          <div class="metric-label">Enterprises Accelerated</div>
+          <div class="metric-desc">Local businesses supported with practical growth tools</div>
+        </div>
+        <div class="metric-card scroll-reveal delay-200">
+          <div class="metric-number" data-counter-target="1200" data-suffix="+">1,200+</div>
+          <div class="metric-label">Professionals Trained</div>
+          <div class="metric-desc">Equipped with verified job-ready competencies</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html">
+            <img src="Ignite-Main-Logo.png" alt="Ignite Education Innovation Logo" class="brand-logo-img" />
+          </a>
+          <p>Connecting youth, job seekers, and small businesses in Northern Uganda to practical skills, mentorship, and sustainable employment opportunities.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About &amp; Map</a></li>
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="divisions.html">Key Divisions</a></li>
+            <li><a href="impact.html">Impact &amp; Numbers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Media &amp; Strategy</h4>
+          <ul>
+            <li><a href="gallery.html">Photo Gallery</a></li>
+            <li><a href="stories.html">Video Stories</a></li>
+            <li><a href="mandate.html">Our Mandate</a></li>
+            <li><a href="mission.html">Mission &amp; Values</a></li>
+            <li><a href="approach.html">Our Approach</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Headquarters</h4>
+          <div class="footer-contact-item">
+            <strong>Gulu Office</strong>
+            Plot 29, Gulu Avenue<br />
+            (Above Cynibel Supermarket)<br />
+            Gulu City, Northern Uganda
+          </div>
+          <div class="footer-contact-item">
+            <strong>Email Us</strong>
+            info@iei.co.ug
+          </div>
+        </div>
+      </div>
+      <div class="footer-base">
+        <p>&copy; 2026 Ignite Education Innovation. All rights reserved.</p>
+        <p><a href="about.html#visit-us" style="color: var(--brand-orange); font-weight: 600;">Visit our Gulu Headquarters &rarr;</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

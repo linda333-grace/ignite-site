@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Mandate · Ignite Education Innovation</title>
+  <meta name="description" content="Discover Ignite Education Innovation's core mandate: bridging education to real employment, accelerating small businesses, and creating sustainable opportunity in Northern Uganda." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .pillar-card {
+      background: var(--pure-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 40px 32px;
+      box-shadow: var(--shadow-subtle);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-medium);
+      border-color: rgba(232, 93, 26, 0.25);
+    }
+
+    .pillar-card .icon-marker {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--brand-orange);
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+
+    .pillar-card h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+      color: var(--deep-navy);
+    }
+
+    .pillar-card p {
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .pillar-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brand-orange);
+      background: var(--brand-orange-soft);
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .framework-block {
+      position: relative;
+      border-radius: 36px;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      box-shadow: var(--shadow-heavy);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .framework-block-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(11, 25, 36, 0.94) 0%, rgba(27, 59, 80, 0.88) 55%, rgba(232, 93, 26, 0.28) 100%);
+      z-index: 1;
+    }
+
+    .framework-grid {
+      position: relative;
+      z-index: 2;
+      padding: 72px 56px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .framework-grid h2 {
+      font-size: clamp(28px, 3.4vw, 44px);
+      color: var(--pure-white);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .stat-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 36px;
+    }
+
+    .stat-item {
+      border-left: 2px solid var(--brand-orange);
+      padding-left: 14px;
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--brand-orange-light);
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      color: #B5CBD8;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 860px) {
+      .pillar-grid, .framework-grid {
+        grid-template-columns: 1fr;
+      }
+      .framework-block {
+        padding: 44px 28px;
+      }
+      .stat-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="dark-hero">
+  </div>
+
+  <!-- ===== GLOBAL HEADER ===== -->
+  <header class="global-header" id="mainHeader">
+    <div class="header-inner">
+      <a href="index.html" class="logo-container">
+        <img src="Ignite-Main-Logo.png" alt="Ignite Education Innovation Logo" class="brand-logo-img" />
+      </a>
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About &amp; Map</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="divisions.html">Divisions</a></li>
+        <li><a href="impact.html">Impact</a></li>
+        <li><a href="stories.html">Stories</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="mandate.html" class="active">Mandate</a></li>
+        <li><a href="mission.html">Mission</a></li>
+        <li><a href="approach.html">Approach</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="header-right">
+        <a href="contact.html" class="header-cta">Contact Us</a>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open mobile menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MOBILE NAV DRAWER ===== -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+  <div class="mobile-nav" id="mobileNav">
+    <div>
+      <div style="margin-bottom: 24px;">
+        <img src="Ignite-Main-Logo.png" alt="Ignite Logo" style="height: 38px;" />
+      </div>
+      <ul>
+        <li><a href="index.html" class="mobile-link">Home</a></li>
+        <li><a href="about.html" class="mobile-link">About &amp; Map</a></li>
+        <li><a href="services.html" class="mobile-link">Services</a></li>
+        <li><a href="divisions.html" class="mobile-link">Divisions</a></li>
+        <li><a href="impact.html" class="mobile-link">Impact</a></li>
+        <li><a href="stories.html" class="mobile-link">Stories</a></li>
+        <li><a href="gallery.html" class="mobile-link">Gallery</a></li>
+        <li><a href="mandate.html" class="mobile-link active">Mandate</a></li>
+        <li><a href="mission.html" class="mobile-link">Mission</a></li>
+        <li><a href="approach.html" class="mobile-link">Approach</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <a href="about.html#visit-us" class="btn btn-primary mobile-cta mobile-link" style="width: 100%;">Visit Our Office</a>
+    </div>
+  </div>
+
+  <!-- ===== HERO BANNER ===== -->
+  <section class="hero-inner-page" style="background-image: url('0S6A5262 copy 2.jpg.jpeg');">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <span class="section-label scroll-reveal">Our Core Commitment</span>
+      <h1 class="scroll-reveal delay-100">Our Strategic <em>Mandate</em></h1>
+      <p class="scroll-reveal delay-200">We exist to solve youth unemployment in Northern Uganda by turning classroom education into practical job skills and helping local enterprises grow.</p>
+    </div>
+  </section>
+
+  <!-- ===== MANDATE PILLARS ===== -->
+  <section class="section" id="pillars">
+    <div class="container">
+      <div class="scroll-reveal" style="text-align: center; max-width: 720px; margin: 0 auto;">
+        <span class="section-label" style="justify-content: center;">Three Core Commitments</span>
+        <h2 class="section-title">The Three Pillars of Our Mandate</h2>
+        <p>A direct, practical approach focused on tangible opportunities for young people and small businesses.</p>
+      </div>
+
+      <div class="pillar-grid">
+        <!-- 1 -->
+        <div class="pictorial-card scroll-reveal">
+          <div class="pictorial-card-img">
+            <span class="pictorial-card-badge">Pillar 01</span>
+            <img src="web_keynote_1.jpg" alt="Bridging School to Employment" loading="lazy" />
+          </div>
+          <div class="pictorial-card-content">
+            <div>
+              <h3>Bridging School to Employment</h3>
+              <p>Moving beyond purely theoretical classroom lectures. We teach actionable workplace competencies — communication, digital tools, and interview skills — required by employers right now.</p>
+            </div>
+            <span class="pillar-tag">Workforce Readiness</span>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="pictorial-card scroll-reveal delay-100">
+          <div class="pictorial-card-img">
+            <span class="pictorial-card-badge">Pillar 02</span>
+            <img src="1788840747634.jpg" alt="Accelerating Local Businesses" loading="lazy" />
+          </div>
+          <div class="pictorial-card-content">
+            <div>
+              <h3>Accelerating Local Businesses</h3>
+              <p>Empowering local small and medium enterprises (SMEs) with essential business blueprints, financial bookkeeping methods, and market expansion tactics to build profitable enterprises.</p>
+            </div>
+            <span class="pillar-tag">Enterprise Growth</span>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="pictorial-card scroll-reveal delay-200">
+          <div class="pictorial-card-img">
+            <span class="pictorial-card-badge">Pillar 03</span>
+            <img src="web_panel_1.jpg" alt="Connecting Talent to Employers" loading="lazy" />
+          </div>
+          <div class="pictorial-card-content">
+            <div>
+              <h3>Connecting Talent to Employers</h3>
+              <p>Creating direct hiring channels between corporate employers, universities, public agencies, and skilled youth — turning qualifications into immediate job and internship placements.</p>
+            </div>
+            <span class="pillar-tag">Employer Alliances</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STRATEGIC FRAMEWORK ===== -->
+  <section class="section section-alt" id="framework">
+    <div class="container">
+      <div class="framework-block scroll-reveal-scale" style="background-image: url('web_training_1.jpg');">
+        <div class="framework-block-overlay"></div>
+        <div class="framework-grid">
+          <div>
+            <span class="section-label" style="color: var(--brand-orange-light);">A Clear Journey</span>
+            <h2>How Our Framework Works</h2>
+            <p style="color: #D1E2EC; font-size: 16.5px; line-height: 1.7;">We guide individuals and businesses along three progressive steps that take them from uncertainty to sustainable employment and growth.</p>
+            <div class="stat-list">
+              <div class="stat-item">
+                <div class="stat-number" data-counter-target="87" data-suffix="%">87%</div>
+                <div class="stat-label">Placement Rate</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number" data-counter-target="200" data-suffix="+">200+</div>
+                <div class="stat-label">SMEs Mentored</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number" data-counter-target="1200" data-suffix="+">1,200+</div>
+                <div class="stat-label">Youth Trained</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div style="display: flex; align-items: center; gap: 16px; padding: 18px 22px; background: rgba(255,255,255,0.07); border-radius: 14px; border-left: 3px solid var(--brand-orange);">
+                <span style="font-family: var(--font-display); font-weight: 700; color: var(--brand-orange-light); font-size: 18px;">Step 1</span>
+                <div>
+                  <strong style="display: block; color: white; font-size: 15px;">Individual Assessment &amp; Profiling</strong>
+                  <span style="font-size: 13px; color: #B5CBD8;">Discovering individual strengths and setting realistic career goals.</span>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 16px; padding: 18px 22px; background: rgba(255,255,255,0.07); border-radius: 14px; border-left: 3px solid var(--brand-orange);">
+                <span style="font-family: var(--font-display); font-weight: 700; color: var(--brand-orange-light); font-size: 18px;">Step 2</span>
+                <div>
+                  <strong style="display: block; color: white; font-size: 15px;">Practical Skills Training</strong>
+                  <span style="font-size: 13px; color: #B5CBD8;">Intensive workshops in digital tools, CV writing, and business basics.</span>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 16px; padding: 18px 22px; background: rgba(255,255,255,0.07); border-radius: 14px; border-left: 3px solid var(--brand-orange);">
+                <span style="font-family: var(--font-display); font-weight: 700; color: var(--brand-orange-light); font-size: 18px;">Step 3</span>
+                <div>
+                  <strong style="display: block; color: white; font-size: 15px;">Direct Placement &amp; Mentorship</strong>
+                  <span style="font-size: 13px; color: #B5CBD8;">Connecting directly with hiring companies and ongoing mentors.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html">
+            <img src="Ignite-Main-Logo.png" alt="Ignite Education Innovation Logo" class="brand-logo-img" />
+          </a>
+          <p>Connecting youth, job seekers, and small businesses in Northern Uganda to practical skills, mentorship, and sustainable employment opportunities.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About &amp; Map</a></li>
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="divisions.html">Key Divisions</a></li>
+            <li><a href="impact.html">Impact &amp; Numbers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Media &amp; Strategy</h4>
+          <ul>
+            <li><a href="gallery.html">Photo Gallery</a></li>
+            <li><a href="stories.html">Video Stories</a></li>
+            <li><a href="mandate.html">Our Mandate</a></li>
+            <li><a href="mission.html">Mission &amp; Values</a></li>
+            <li><a href="approach.html">Our Approach</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Headquarters</h4>
+          <div class="footer-contact-item">
+            <strong>Gulu Office</strong>
+            Plot 29, Gulu Avenue<br />
+            (Above Cynibel Supermarket)<br />
+            Gulu City, Northern Uganda
+          </div>
+          <div class="footer-contact-item">
+            <strong>Email Us</strong>
+            info@iei.co.ug
+          </div>
+        </div>
+      </div>
+      <div class="footer-base">
+        <p>&copy; 2026 Ignite Education Innovation. All rights reserved.</p>
+        <p><a href="about.html#visit-us" style="color: var(--brand-orange); font-weight: 600;">Visit our Gulu Headquarters &rarr;</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

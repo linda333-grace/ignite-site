@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Approach · Ignite Education Innovation</title>
+  <meta name="description" content="Discover how Ignite Education Innovation builds lasting change through ecosystem mapping, skills-first training, and continuous mentorship in Northern Uganda." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .approach-card {
+      background: var(--pure-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 40px 32px;
+      box-shadow: var(--shadow-subtle);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .approach-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-medium);
+      border-color: rgba(232, 93, 26, 0.25);
+    }
+
+    .approach-number {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand-orange);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    }
+
+    .approach-card h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+      color: var(--deep-navy);
+    }
+
+    .approach-card p {
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .methodology-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .methodology-item {
+      background: var(--pure-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 32px 28px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      box-shadow: var(--shadow-subtle);
+      transition: var(--transition);
+    }
+
+    .methodology-item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-soft);
+      border-color: rgba(232, 93, 26, 0.2);
+    }
+
+    .step-number {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--brand-orange-soft);
+      color: var(--brand-orange);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-content h4 {
+      font-size: 18px;
+      margin-bottom: 6px;
+      color: var(--deep-navy);
+    }
+
+    .step-content p {
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .quote-block {
+      position: relative;
+      border-radius: 36px;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      box-shadow: var(--shadow-heavy);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .quote-block-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(11, 25, 36, 0.94) 0%, rgba(27, 59, 80, 0.88) 55%, rgba(232, 93, 26, 0.28) 100%);
+      z-index: 1;
+    }
+
+    .quote-content {
+      position: relative;
+      z-index: 2;
+      padding: 72px 56px;
+    }
+
+    .quote-content p {
+      color: var(--pure-white);
+      font-size: 24px;
+      font-family: var(--font-display);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .quote-content span {
+      color: var(--brand-orange-light);
+      font-size: 14px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    @media (max-width: 860px) {
+      .approach-grid, .methodology-grid {
+        grid-template-columns: 1fr;
+      }
+      .quote-block {
+        padding: 44px 24px;
+      }
+      .quote-content p {
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+<body class="dark-hero">
+  </div>
+
+  <!-- ===== GLOBAL HEADER ===== -->
+  <header class="global-header" id="mainHeader">
+    <div class="header-inner">
+      <a href="index.html" class="logo-container">
+        <img src="Ignite-Main-Logo.png" alt="Ignite Education Innovation Logo" class="brand-logo-img" />
+      </a>
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About &amp; Map</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="divisions.html">Divisions</a></li>
+        <li><a href="impact.html">Impact</a></li>
+        <li><a href="stories.html">Stories</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="mandate.html">Mandate</a></li>
+        <li><a href="mission.html">Mission</a></li>
+        <li><a href="approach.html" class="active">Approach</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="header-right">
+        <a href="about.html#visit-us" class="header-cta">Find Our Office</a>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open mobile menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MOBILE NAV DRAWER ===== -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+  <div class="mobile-nav" id="mobileNav">
+    <div>
+      <div style="margin-bottom: 24px;">
+        <img src="Ignite-Main-Logo.png" alt="Ignite Logo" style="height: 38px;" />
+      </div>
+      <ul>
+        <li><a href="index.html" class="mobile-link">Home</a></li>
+        <li><a href="about.html" class="mobile-link">About &amp; Map</a></li>
+        <li><a href="services.html" class="mobile-link">Services</a></li>
+        <li><a href="divisions.html" class="mobile-link">Divisions</a></li>
+        <li><a href="impact.html" class="mobile-link">Impact</a></li>
+        <li><a href="stories.html" class="mobile-link">Stories</a></li>
+        <li><a href="gallery.html" class="mobile-link">Gallery</a></li>
+        <li><a href="mandate.html" class="mobile-link">Mandate</a></li>
+        <li><a href="mission.html" class="mobile-link">Mission</a></li>
+        <li><a href="approach.html" class="mobile-link active">Approach</a></li>
+      </ul>
+    </div>
+    <div>
+      <a href="about.html#visit-us" class="btn btn-primary mobile-cta mobile-link" style="width: 100%;">Visit Our Office</a>
+    </div>
+  </div>
+
+  <!-- ===== HERO BANNER ===== -->
+  <section class="hero-inner-page" style="background-image: url('web_hero_4.jpg');">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <span class="section-label scroll-reveal">Our Methodology</span>
+      <h1 class="scroll-reveal delay-100">How We Build <em>Lasting Change</em></h1>
+      <p class="scroll-reveal delay-200">Our approach combines deep local context, practical skill-building, and long-term relationships to create sustainable career and business success.</p>
+    </div>
+  </section>
+
+  <!-- ===== THREE PILLARS ===== -->
+  <section class="section" id="pillars">
+    <div class="container">
+      <div class="scroll-reveal" style="text-align: center; max-width: 720px; margin: 0 auto;">
+        <span class="section-label" style="justify-content: center;">Methodology</span>
+        <h2 class="section-title">Three Core Principles</h2>
+        <p>We build our programs around three interconnected principles that ensure lasting impact.</p>
+      </div>
+
+      <div class="approach-grid">
+        <div class="pictorial-card scroll-reveal">
+          <div class="pictorial-card-img">
+            <span class="pictorial-card-badge">Principle 01</span>
+            <img src="web_keynote_1.jpg" alt="Understanding the Local Context" loading="lazy" />
+          </div>
+          <div class="pictorial-card-content">
+            <div>
+              <h3>Understanding the Local Context</h3>
+              <p>We work directly with employers, schools, and communities in Gulu and Northern Uganda to understand real hiring challenges and design practical solutions that fit local realities.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pictorial-card scroll-reveal delay-100">
+          <div class="pictorial-card-img">
+            <span class="pictorial-card-badge">Principle 02</span>
+            <img src="web_training_2.jpg" alt="Practical Skills First" loading="lazy" />
+          </div>
+          <div class="pictorial-card-content">
+            <div>
+              <h3>Practical Skills First</h3>
+              <p>Every training cohort focuses on what businesses actually need right now. We prioritize hands-on problem solving, digital competency, and communication over abstract theory.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pictorial-card scroll-reveal delay-200">
+          <div class="pictorial-card-img">
+            <span class="pictorial-card-badge">Principle 03</span>
+            <img src="web_counselling_1.jpg" alt="Continuous Mentorship" loading="lazy" />
+          </div>
+          <div class="pictorial-card-content">
+            <div>
+              <h3>Continuous Mentorship</h3>
+              <p>Our support does not end when a workshop concludes. We keep connecting graduates with mentors, job openings, and capital resources so they continue advancing.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOUR STEP PROCESS ===== -->
+  <section class="section section-alt" id="methodology">
+    <div class="container">
+      <div class="scroll-reveal" style="text-align: center; max-width: 720px; margin: 0 auto;">
+        <span class="section-label" style="justify-content: center;">Step-by-Step Pathway</span>
+        <h2 class="section-title">How We Guide You to Success</h2>
+        <p>A proven, structured pathway from initial assessment to sustained career or business growth.</p>
+      </div>
+
+      <div class="methodology-grid">
+        <div class="methodology-item scroll-reveal-left">
+          <span class="step-number">01</span>
+          <div class="step-content">
+            <h4>Assessment &amp; Goal Setting</h4>
+            <p>We discover your unique strengths, background, and career aspirations, mapping a tailored action plan.</p>
+          </div>
+        </div>
+
+        <div class="methodology-item scroll-reveal-right">
+          <span class="step-number">02</span>
+          <div class="step-content">
+            <h4>Practical Skill Building</h4>
+            <p>Intensive, interactive workshops covering CV writing, digital software, and workplace communication.</p>
+          </div>
+        </div>
+
+        <div class="methodology-item scroll-reveal-left delay-100">
+          <span class="step-number">03</span>
+          <div class="step-content">
+            <h4>Direct Job &amp; Internship Placement</h4>
+            <p>Matching your profile with active employer openings, industrial attachments, and mentorship networks.</p>
+          </div>
+        </div>
+
+        <div class="methodology-item scroll-reveal-right delay-100">
+          <span class="step-number">04</span>
+          <div class="step-content">
+            <h4>Ongoing Growth &amp; Advisory</h4>
+            <p>Continued check-ins, alumni meetups, and advanced leadership seminars to support your long-term rise.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== QUOTE BLOCK (WITH BACKGROUND IMAGE) ===== -->
+  <section class="section" id="quote">
+    <div class="container">
+      <div class="quote-block scroll-reveal-scale" style="background-image: url('web_hero_3.jpg');">
+        <div class="quote-block-overlay"></div>
+        <div class="quote-content">
+          <p>“We believe that talent is everywhere, but opportunity is not. Our job is to bridge that gap with purpose and precision, creating pathways where none existed before.”</p>
+          <span>— The Ignite Education Innovation Team</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html">
+            <img src="Ignite-Main-Logo.png" alt="Ignite Education Innovation Logo" class="brand-logo-img" />
+          </a>
+          <p>Connecting youth, job seekers, and small businesses in Northern Uganda to practical skills, mentorship, and sustainable employment opportunities.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About &amp; Map</a></li>
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="divisions.html">Key Divisions</a></li>
+            <li><a href="impact.html">Impact &amp; Numbers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Media &amp; Strategy</h4>
+          <ul>
+            <li><a href="gallery.html">Photo Gallery</a></li>
+            <li><a href="stories.html">Video Stories</a></li>
+            <li><a href="mandate.html">Our Mandate</a></li>
+            <li><a href="mission.html">Mission &amp; Values</a></li>
+            <li><a href="approach.html">Our Approach</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Headquarters</h4>
+          <div class="footer-contact-item">
+            <strong>Gulu Office</strong>
+            Plot 29, Gulu Avenue<br />
+            (Above Cynibel Supermarket)<br />
+            Gulu City, Northern Uganda
+          </div>
+          <div class="footer-contact-item">
+            <strong>Email Us</strong>
+            info@iei.co.ug
+          </div>
+        </div>
+      </div>
+      <div class="footer-base">
+        <p>&copy; 2026 Ignite Education Innovation. All rights reserved.</p>
+        <p><a href="about.html#visit-us" style="color: var(--brand-orange); font-weight: 600;">Visit our Gulu Headquarters &rarr;</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
