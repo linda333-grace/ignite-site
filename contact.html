@@ -18,6 +18,10 @@
             align-items: start;
         }
 
+        .contact-grid > * {
+            min-width: 0;
+        }
+
         .contact-form-card {
             background: var(--pure-white);
             border: 1px solid var(--border-subtle);
@@ -267,6 +271,57 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        @media (max-width: 580px) {
+            .hero-inner-page {
+                padding: 118px 0 48px;
+            }
+
+            .hero-inner-page h1 {
+                font-size: clamp(36px, 12vw, 48px);
+                overflow-wrap: anywhere;
+            }
+
+            .hero-inner-page p {
+                font-size: 16px;
+            }
+
+            .contact-grid {
+                margin-top: 32px;
+            }
+
+            .contact-form-card {
+                border-radius: 20px;
+                padding: 24px 16px;
+            }
+
+            .contact-info-card {
+                border-radius: 18px;
+                padding: 24px 20px;
+            }
+
+            .contact-info-card h4 {
+                align-items: flex-start;
+            }
+
+            .contact-hours li {
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+
+            .contact-hours li strong {
+                margin-left: auto;
+                text-align: right;
+            }
+
+            .contact-map-mini iframe {
+                height: 220px;
+            }
+
+            .form-control {
+                font-size: 16px;
+            }
+        }
     </style>
 </head>
 
@@ -363,23 +418,26 @@
             that forwards submissions straight to the Ignite email inbox.
             Replace the email below if the official address changes.
           -->
-                    <form id="igniteContactForm" action="https://formsubmit.co/info@iei.co.ug" method="POST">
+                    <form id="igniteContactForm" action="https://formsubmit.co/info@iei.co.ug" method="POST" autocomplete="on">
                         <!-- FormSubmit configuration -->
                         <input type="hidden" name="_subject" value="New Contact Inquiry — Ignite Website" />
                         <input type="hidden" name="_captcha" value="false" />
                         <input type="hidden" name="_template" value="table" />
                         <input type="hidden" name="_next" value="https://iei.co.ug/contact.html?sent=true" />
-                        <input type="text" name="_honey" style="display:none" />
+                        <input type="text" name="_honey" tabindex="-1" aria-hidden="true" autocomplete="off"
+                            style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;" />
 
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="fullName">Full Name <span class="req">*</span></label>
                                 <input type="text" id="fullName" name="Full Name" class="form-control"
+                                    autocomplete="name"
                                     placeholder="e.g. Aciro Mary" required />
                             </div>
                             <div class="form-group">
                                 <label for="emailAddress">Email Address <span class="req">*</span></label>
                                 <input type="email" id="emailAddress" name="Email Address" class="form-control"
+                                    autocomplete="email" inputmode="email"
                                     placeholder="you@example.com" required />
                             </div>
                         </div>
@@ -388,11 +446,13 @@
                             <div class="form-group">
                                 <label for="phoneNumber">Phone Number</label>
                                 <input type="tel" id="phoneNumber" name="Phone Number" class="form-control"
+                                    autocomplete="tel" inputmode="tel"
                                     placeholder="+256 7XX XXX XXX" />
                             </div>
                             <div class="form-group">
                                 <label for="organization">Organization / Institution</label>
                                 <input type="text" id="organization" name="Organization" class="form-control"
+                                    autocomplete="organization"
                                     placeholder="Optional" />
                             </div>
                         </div>
@@ -472,8 +532,8 @@
                             <a href="mailto:info@iei.co.ug">info@iei.co.ug</a>
                         </p>
                         <p>
-                            <strong>Office Phone:</strong><br />
-                            <a href="tel:+256700000000">+256 700 000 000</a>
+                            <strong>Office Contact:</strong><br />
+                            <a href="mailto:info@iei.co.ug">Email our office</a>
                         </p>
                     </div>
 
@@ -490,7 +550,7 @@
                         <div class="contact-map-mini">
                             <iframe title="Ignite Education Innovation Office Location on Google Maps"
                                 src="https://maps.google.com/maps?q=Plot+29+Gulu+Avenue+Gulu+City+Uganda&t=m&z=16&ie=UTF8&iwloc=&output=embed"
-                                loading="lazy" allowfullscreen>
+                                loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen>
                             </iframe>
                         </div>
                     </div>
@@ -556,7 +616,7 @@
                     </div>
                     <div class="footer-contact-item">
                         <strong>Email Us</strong>
-                        <a href="mailto:pilesretelling@gmail.com" style="color: var(--brand-orange);">info@iei.co.ug</a>
+                        <a href="mailto:info@iei.co.ug" style="color: var(--brand-orange);">info@iei.co.ug</a>
                     </div>
                     <div class="footer-contact-item">
                         <strong>Contact Page</strong>
@@ -589,12 +649,18 @@
                 status.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
 
-            form.addEventListener('submit', function (e) {
-                if (!form.checkValidity()) {
-                    e.preventDefault();
-                    status.className = 'form-status error';
-                    status.textContent = '⚠️ Please complete all required fields, including selecting a reason for contact and accepting the consent checkbox.';
-                    status.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            form.addEventListener('invalid', function () {
+                status.className = 'form-status error';
+                status.textContent = 'Please complete all required fields, including selecting a reason for contact and accepting the consent checkbox.';
+                status.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, true);
+
+            form.addEventListener('submit', function () {
+                if (!form.checkValidity()) return;
+                var submitButton = form.querySelector('button[type="submit"]');
+                if (submitButton) {
+                    submitButton.disabled = true;
+                    submitButton.textContent = 'Sending...';
                 }
             });
         })();
