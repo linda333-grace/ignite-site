@@ -115,19 +115,58 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileNav = document.getElementById('mobileNav');
   const mobileNavOverlay = document.getElementById('mobileNavOverlay');
 
+  let mobileNavClose = null;
+  if (mobileNav && !mobileNav.querySelector('.mobile-nav-close')) {
+    mobileNavClose = document.createElement('button');
+    mobileNavClose.type = 'button';
+    mobileNavClose.className = 'mobile-nav-close';
+    mobileNavClose.setAttribute('aria-label', 'Close mobile menu');
+    mobileNavClose.innerHTML = '<span aria-hidden="true">&times;</span>';
+    mobileNav.prepend(mobileNavClose);
+  } else if (mobileNav) {
+    mobileNavClose = mobileNav.querySelector('.mobile-nav-close');
+  }
+
   function openMobileNav() {
     if (hamburgerBtn) hamburgerBtn.classList.add('active');
     if (mobileNav) mobileNav.classList.add('active');
     if (mobileNavOverlay) mobileNavOverlay.classList.add('active');
+    if (hamburgerBtn) {
+      hamburgerBtn.setAttribute('aria-expanded', 'true');
+      hamburgerBtn.setAttribute('aria-label', 'Close mobile menu');
+    }
+    if (mobileNav) mobileNav.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    if (mobileNavClose) {
+      window.setTimeout(() => mobileNavClose.focus(), 120);
+    }
   }
 
   function closeMobileNav() {
+    const wasOpen = mobileNav && mobileNav.classList.contains('active');
     if (hamburgerBtn) hamburgerBtn.classList.remove('active');
     if (mobileNav) mobileNav.classList.remove('active');
     if (mobileNavOverlay) mobileNavOverlay.classList.remove('active');
+    if (hamburgerBtn) {
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+      hamburgerBtn.setAttribute('aria-label', 'Open navigation menu');
+    }
+    if (mobileNav) mobileNav.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (wasOpen && hamburgerBtn) hamburgerBtn.focus();
   }
+
+  if (hamburgerBtn) {
+    hamburgerBtn.setAttribute('aria-controls', 'mobileNav');
+    hamburgerBtn.setAttribute('aria-expanded', 'false');
+  }
+  if (mobileNav) mobileNav.setAttribute('aria-hidden', 'true');
+  if (mobileNavClose) mobileNavClose.addEventListener('click', closeMobileNav);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && mobileNav && mobileNav.classList.contains('active')) {
+      closeMobileNav();
+    }
+  });
 
   if (hamburgerBtn) {
     hamburgerBtn.addEventListener('click', (e) => {
